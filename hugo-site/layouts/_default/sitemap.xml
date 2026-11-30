@@ -14,18 +14,19 @@
   {{- /* Static pages Hugo doesn't render: patient handouts and the legal pages */}}
   {{- range os.ReadDir "static/handouts" }}
   {{- if strings.HasSuffix .Name ".html" }}
+  {{- $slug := strings.TrimSuffix ".html" .Name }}
   <url>
-    <loc>{{ printf "handouts/%s" .Name | absURL }}</loc>
+    <loc>{{ printf "handouts/%s" $slug | absURL }}</loc>
   </url>
   {{- end }}
   {{- end }}
   <url>
-    <loc>{{ "privacy.html" | absURL }}</loc>
+    <loc>{{ "privacy" | absURL }}</loc>
   </url>
   <url>
-    <loc>{{ "legal-disclaimer.html" | absURL }}</loc>
+    <loc>{{ "legal-disclaimer" | absURL }}</loc>
   </url>
   <url>
-    <loc>{{ "editorial-policy.html" | absURL }}</loc>
+    <loc>{{ "editorial-policy" | absURL }}</loc>
   </url>
 </urlset>

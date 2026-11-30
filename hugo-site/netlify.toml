@@ -62,7 +62,20 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# Canonical-host cleanup. force is required where a real file would otherwise win.
+# Canonical-host cleanup.
+# Extensionless, no trailing slash: /handouts/<name>, /privacy,
+# /legal-disclaimer, /editorial-policy.
+# Do not 301 those paths from their own .html file or from a trailing-slash
+# twin in this file. Pretty URLs serves /x from x.html internally, and a
+# forced rule on x.html is reapplied to that rewrite. A forced /x/ -> /x rule
+# also matches /x, so it redirects the canonical URL to itself.
+# netlify/edge-functions/canonical-static.js returns those 301s from the
+# original request path only.
+# Legacy /therapy-tools/* still 301s straight to /handouts/<name>.
+# /blog/<current>/<chapter>.html 301s to /blog/<chapter>/. The target file
+# name is literal because a :file.html placeholder is not substituted.
+# /blog/slides/* and /blog/page/2/ do not match a chapter-file rule.
+# Duplicated in both netlify.toml files. _redirects is processed first.
 [[redirects]]
   from = "/index.html"
   to = "/"
@@ -76,26 +89,1430 @@
   force = true
 
 [[redirects]]
-  from = "/privacy"
-  to = "/privacy.html"
+  from = "/therapy-tools/alcohol-use-disorder.html/"
+  to = "/handouts/alcohol-use-disorder"
   status = 301
 
 [[redirects]]
-  from = "/legal-disclaimer"
-  to = "/legal-disclaimer.html"
+  from = "/therapy-tools/alcohol-use-disorder.html"
+  to = "/handouts/alcohol-use-disorder"
   status = 301
 
 [[redirects]]
-  from = "/editorial-policy"
-  to = "/editorial-policy.html"
+  from = "/therapy-tools/alcohol-use-disorder/"
+  to = "/handouts/alcohol-use-disorder"
   status = 301
 
 [[redirects]]
-  from = "/handouts/:name"
-  to = "/handouts/:name.html"
+  from = "/therapy-tools/antihistamines-anticholinergics.html/"
+  to = "/handouts/antihistamines-anticholinergics"
   status = 301
 
 [[redirects]]
-  from = "/blog/:slug/:file.html"
-  to = "/blog/:file/"
+  from = "/therapy-tools/antihistamines-anticholinergics.html"
+  to = "/handouts/antihistamines-anticholinergics"
   status = 301
+
+[[redirects]]
+  from = "/therapy-tools/antihistamines-anticholinergics/"
+  to = "/handouts/antihistamines-anticholinergics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/atypical-antipsychotics.html/"
+  to = "/handouts/atypical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/atypical-antipsychotics.html"
+  to = "/handouts/atypical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/atypical-antipsychotics/"
+  to = "/handouts/atypical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/behavioral-activation.html/"
+  to = "/handouts/behavioral-activation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/behavioral-activation.html"
+  to = "/handouts/behavioral-activation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/behavioral-activation/"
+  to = "/handouts/behavioral-activation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/benzodiazepines.html/"
+  to = "/handouts/benzodiazepines"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/benzodiazepines.html"
+  to = "/handouts/benzodiazepines"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/benzodiazepines/"
+  to = "/handouts/benzodiazepines"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/boundaries.html/"
+  to = "/handouts/boundaries"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/boundaries.html"
+  to = "/handouts/boundaries"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/boundaries/"
+  to = "/handouts/boundaries"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/bupropion.html/"
+  to = "/handouts/bupropion"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/bupropion.html"
+  to = "/handouts/bupropion"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/bupropion/"
+  to = "/handouts/bupropion"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/calming-anxiety.html/"
+  to = "/handouts/calming-anxiety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/calming-anxiety.html"
+  to = "/handouts/calming-anxiety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/calming-anxiety/"
+  to = "/handouts/calming-anxiety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/cannabis-use-disorder.html/"
+  to = "/handouts/cannabis-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/cannabis-use-disorder.html"
+  to = "/handouts/cannabis-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/cannabis-use-disorder/"
+  to = "/handouts/cannabis-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/carbamazepine.html/"
+  to = "/handouts/carbamazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/carbamazepine.html"
+  to = "/handouts/carbamazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/carbamazepine/"
+  to = "/handouts/carbamazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/clozapine.html/"
+  to = "/handouts/clozapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/clozapine.html"
+  to = "/handouts/clozapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/clozapine/"
+  to = "/handouts/clozapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/communication.html/"
+  to = "/handouts/communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/communication.html"
+  to = "/handouts/communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/communication/"
+  to = "/handouts/communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-behaviors.html/"
+  to = "/handouts/dementia-behaviors"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-behaviors.html"
+  to = "/handouts/dementia-behaviors"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-behaviors/"
+  to = "/handouts/dementia-behaviors"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-caregiver-care.html/"
+  to = "/handouts/dementia-caregiver-care"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-caregiver-care.html"
+  to = "/handouts/dementia-caregiver-care"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-caregiver-care/"
+  to = "/handouts/dementia-caregiver-care"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-communication.html/"
+  to = "/handouts/dementia-communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-communication.html"
+  to = "/handouts/dementia-communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-communication/"
+  to = "/handouts/dementia-communication"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-home-safety.html/"
+  to = "/handouts/dementia-home-safety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-home-safety.html"
+  to = "/handouts/dementia-home-safety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-home-safety/"
+  to = "/handouts/dementia-home-safety"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-later-stages.html/"
+  to = "/handouts/dementia-later-stages"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-later-stages.html"
+  to = "/handouts/dementia-later-stages"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-later-stages/"
+  to = "/handouts/dementia-later-stages"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-planning.html/"
+  to = "/handouts/dementia-planning"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-planning.html"
+  to = "/handouts/dementia-planning"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/dementia-planning/"
+  to = "/handouts/dementia-planning"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/diet-exercise.html/"
+  to = "/handouts/diet-exercise"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/diet-exercise.html"
+  to = "/handouts/diet-exercise"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/diet-exercise/"
+  to = "/handouts/diet-exercise"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence.html/"
+  to = "/handouts/domestic-violence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence.html"
+  to = "/handouts/domestic-violence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence/"
+  to = "/handouts/domestic-violence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence-resources.html/"
+  to = "/handouts/domestic-violence-resources"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence-resources.html"
+  to = "/handouts/domestic-violence-resources"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/domestic-violence-resources/"
+  to = "/handouts/domestic-violence-resources"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/exposure-hierarchies.html/"
+  to = "/handouts/exposure-hierarchies"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/exposure-hierarchies.html"
+  to = "/handouts/exposure-hierarchies"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/exposure-hierarchies/"
+  to = "/handouts/exposure-hierarchies"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/gabapentinoids.html/"
+  to = "/handouts/gabapentinoids"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/gabapentinoids.html"
+  to = "/handouts/gabapentinoids"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/gabapentinoids/"
+  to = "/handouts/gabapentinoids"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/grounding.html/"
+  to = "/handouts/grounding"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/grounding.html"
+  to = "/handouts/grounding"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/grounding/"
+  to = "/handouts/grounding"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/healthy-habits-gratitude.html/"
+  to = "/handouts/healthy-habits-gratitude"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/healthy-habits-gratitude.html"
+  to = "/handouts/healthy-habits-gratitude"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/healthy-habits-gratitude/"
+  to = "/handouts/healthy-habits-gratitude"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/hypnotics.html/"
+  to = "/handouts/hypnotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/hypnotics.html"
+  to = "/handouts/hypnotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/hypnotics/"
+  to = "/handouts/hypnotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/insomnia-sleep-hygiene.html/"
+  to = "/handouts/insomnia-sleep-hygiene"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/insomnia-sleep-hygiene.html"
+  to = "/handouts/insomnia-sleep-hygiene"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/insomnia-sleep-hygiene/"
+  to = "/handouts/insomnia-sleep-hygiene"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lamotrigine.html/"
+  to = "/handouts/lamotrigine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lamotrigine.html"
+  to = "/handouts/lamotrigine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lamotrigine/"
+  to = "/handouts/lamotrigine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lithium.html/"
+  to = "/handouts/lithium"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lithium.html"
+  to = "/handouts/lithium"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/lithium/"
+  to = "/handouts/lithium"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/maois.html/"
+  to = "/handouts/maois"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/maois.html"
+  to = "/handouts/maois"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/maois/"
+  to = "/handouts/maois"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/methamphetamine-use-disorder.html/"
+  to = "/handouts/methamphetamine-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/methamphetamine-use-disorder.html"
+  to = "/handouts/methamphetamine-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/methamphetamine-use-disorder/"
+  to = "/handouts/methamphetamine-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mirtazapine.html/"
+  to = "/handouts/mirtazapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mirtazapine.html"
+  to = "/handouts/mirtazapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mirtazapine/"
+  to = "/handouts/mirtazapine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mood-tracking.html/"
+  to = "/handouts/mood-tracking"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mood-tracking.html"
+  to = "/handouts/mood-tracking"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/mood-tracking/"
+  to = "/handouts/mood-tracking"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/nicotine-dependence.html/"
+  to = "/handouts/nicotine-dependence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/nicotine-dependence.html"
+  to = "/handouts/nicotine-dependence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/nicotine-dependence/"
+  to = "/handouts/nicotine-dependence"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/opioid-use-disorder.html/"
+  to = "/handouts/opioid-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/opioid-use-disorder.html"
+  to = "/handouts/opioid-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/opioid-use-disorder/"
+  to = "/handouts/opioid-use-disorder"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/oxcarbazepine.html/"
+  to = "/handouts/oxcarbazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/oxcarbazepine.html"
+  to = "/handouts/oxcarbazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/oxcarbazepine/"
+  to = "/handouts/oxcarbazepine"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/progressive-relaxation.html/"
+  to = "/handouts/progressive-relaxation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/progressive-relaxation.html"
+  to = "/handouts/progressive-relaxation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/progressive-relaxation/"
+  to = "/handouts/progressive-relaxation"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/safety-plan.html/"
+  to = "/handouts/safety-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/safety-plan.html"
+  to = "/handouts/safety-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/safety-plan/"
+  to = "/handouts/safety-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/self-care-plan.html/"
+  to = "/handouts/self-care-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/self-care-plan.html"
+  to = "/handouts/self-care-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/self-care-plan/"
+  to = "/handouts/self-care-plan"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/smart-goals.html/"
+  to = "/handouts/smart-goals"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/smart-goals.html"
+  to = "/handouts/smart-goals"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/smart-goals/"
+  to = "/handouts/smart-goals"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/snris.html/"
+  to = "/handouts/snris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/snris.html"
+  to = "/handouts/snris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/snris/"
+  to = "/handouts/snris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/ssris.html/"
+  to = "/handouts/ssris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/ssris.html"
+  to = "/handouts/ssris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/ssris/"
+  to = "/handouts/ssris"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stimulants.html/"
+  to = "/handouts/stimulants"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stimulants.html"
+  to = "/handouts/stimulants"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stimulants/"
+  to = "/handouts/stimulants"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stress-burnout.html/"
+  to = "/handouts/stress-burnout"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stress-burnout.html"
+  to = "/handouts/stress-burnout"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/stress-burnout/"
+  to = "/handouts/stress-burnout"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/tcas.html/"
+  to = "/handouts/tcas"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/tcas.html"
+  to = "/handouts/tcas"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/tcas/"
+  to = "/handouts/tcas"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/typical-antipsychotics.html/"
+  to = "/handouts/typical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/typical-antipsychotics.html"
+  to = "/handouts/typical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/typical-antipsychotics/"
+  to = "/handouts/typical-antipsychotics"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/understanding-dementia.html/"
+  to = "/handouts/understanding-dementia"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/understanding-dementia.html"
+  to = "/handouts/understanding-dementia"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/understanding-dementia/"
+  to = "/handouts/understanding-dementia"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/valproate.html/"
+  to = "/handouts/valproate"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/valproate.html"
+  to = "/handouts/valproate"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/valproate/"
+  to = "/handouts/valproate"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/worry-management.html/"
+  to = "/handouts/worry-management"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/worry-management.html"
+  to = "/handouts/worry-management"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/worry-management/"
+  to = "/handouts/worry-management"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/:name/"
+  to = "/handouts/:name"
+  status = 301
+
+[[redirects]]
+  from = "/therapy-tools/*"
+  to = "/handouts/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/adjustment-disorder.html"
+  to = "/blog/adjustment-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/adult-adhd.html"
+  to = "/blog/adult-adhd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/alcohol-related-cognitive-disorders.html"
+  to = "/blog/alcohol-related-cognitive-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/alcohol-use-disorder.html"
+  to = "/blog/alcohol-use-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/alzheimers-disease.html"
+  to = "/blog/alzheimers-disease/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antidepressant-medications.html"
+  to = "/blog/antidepressant-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antidepressant-review.html"
+  to = "/blog/antidepressant-review/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antipsychiatry-rosenhan.html"
+  to = "/blog/antipsychiatry-rosenhan/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antipsychotic-medications.html"
+  to = "/blog/antipsychotic-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antipsychotic-movement-disorders.html"
+  to = "/blog/antipsychotic-movement-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antipsychotic-review.html"
+  to = "/blog/antipsychotic-review/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/antipsychotic-weight-management.html"
+  to = "/blog/antipsychotic-weight-management/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/autism-spectrum-disorder.html"
+  to = "/blog/autism-spectrum-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/behavioral-modification.html"
+  to = "/blog/behavioral-modification/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/benzodiazepine-pharmacology.html"
+  to = "/blog/benzodiazepine-pharmacology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/bipolar-disorder.html"
+  to = "/blog/bipolar-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/brain-imaging.html"
+  to = "/blog/brain-imaging/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/brain-injury-cases.html"
+  to = "/blog/brain-injury-cases/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/cannabis-psychiatry.html"
+  to = "/blog/cannabis-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/capacity-evaluation.html"
+  to = "/blog/capacity-evaluation/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/catatonia.html"
+  to = "/blog/catatonia/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/clock-drawing-test.html"
+  to = "/blog/clock-drawing-test/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/clozapine-clinical-guide.html"
+  to = "/blog/clozapine-clinical-guide/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/common-side-effects-warnings.html"
+  to = "/blog/common-side-effects-warnings/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/court-testimony-psychiatry.html"
+  to = "/blog/court-testimony-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/deinstitutionalization.html"
+  to = "/blog/deinstitutionalization/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/delirium.html"
+  to = "/blog/delirium/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/difficult-to-treat-schizophrenia.html"
+  to = "/blog/difficult-to-treat-schizophrenia/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/disability-paperwork.html"
+  to = "/blog/disability-paperwork/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/disruptive-mood-dysregulation-disorder.html"
+  to = "/blog/disruptive-mood-dysregulation-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/dissociative-disorders.html"
+  to = "/blog/dissociative-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/domestic-violence.html"
+  to = "/blog/domestic-violence/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/eating-disorders.html"
+  to = "/blog/eating-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/ekg-findings-psychiatry.html"
+  to = "/blog/ekg-findings-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/electroconvulsive-therapy.html"
+  to = "/blog/electroconvulsive-therapy/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/electronic-health-records.html"
+  to = "/blog/electronic-health-records/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/emergency-psychiatry.html"
+  to = "/blog/emergency-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/fatigue-differential-diagnosis.html"
+  to = "/blog/fatigue-differential-diagnosis/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/federal-laws-access-psychiatric-care.html"
+  to = "/blog/federal-laws-access-psychiatric-care/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/federal-mental-health-statutes.html"
+  to = "/blog/federal-mental-health-statutes/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/finances-as-a-doctor.html"
+  to = "/blog/finances-as-a-doctor/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/first-break-psychosis.html"
+  to = "/blog/first-break-psychosis/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/folate-b12-mma.html"
+  to = "/blog/folate-b12-mma/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/frontotemporal-dementia.html"
+  to = "/blog/frontotemporal-dementia/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/geriatric-psychiatry.html"
+  to = "/blog/geriatric-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/grief-bereavement.html"
+  to = "/blog/grief-bereavement/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/healthcare-legislation.html"
+  to = "/blog/healthcare-legislation/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/healthcare-systems-insurance.html"
+  to = "/blog/healthcare-systems-insurance/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/heavy-metals-environmental-toxins.html"
+  to = "/blog/heavy-metals-environmental-toxins/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/hepatic-impairment-psychopharmacology.html"
+  to = "/blog/hepatic-impairment-psychopharmacology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/history-of-psychiatry.html"
+  to = "/blog/history-of-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/history-psychiatric-medications.html"
+  to = "/blog/history-psychiatric-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/infectious-disease-psychiatry.html"
+  to = "/blog/infectious-disease-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/influential-psychiatrists.html"
+  to = "/blog/influential-psychiatrists/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/insomnia.html"
+  to = "/blog/insomnia/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/ketamine-esketamine.html"
+  to = "/blog/ketamine-esketamine/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/landmark-cases-mental-health-law.html"
+  to = "/blog/landmark-cases-mental-health-law/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/learning-tools-medical-students.html"
+  to = "/blog/learning-tools-medical-students/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/legal-atypical-drugs-abuse.html"
+  to = "/blog/legal-atypical-drugs-abuse/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/legal-precedents-psychiatry.html"
+  to = "/blog/legal-precedents-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/long-acting-injectables.html"
+  to = "/blog/long-acting-injectables/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/long-qt-syndrome-psychopharmacology.html"
+  to = "/blog/long-qt-syndrome-psychopharmacology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/low-energy-fatigue-workup.html"
+  to = "/blog/low-energy-fatigue-workup/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/magnesium-supplementation.html"
+  to = "/blog/magnesium-supplementation/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/major-depressive-disorder.html"
+  to = "/blog/major-depressive-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/malabsorption-short-gut-psychopharmacology.html"
+  to = "/blog/malabsorption-short-gut-psychopharmacology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medical-note-writing.html"
+  to = "/blog/medical-note-writing/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medical-statistics.html"
+  to = "/blog/medical-statistics/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medication-access.html"
+  to = "/blog/medication-access/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medication-changes.html"
+  to = "/blog/medication-changes/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medication-discovery.html"
+  to = "/blog/medication-discovery/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/medicinal-chemistry.html"
+  to = "/blog/medicinal-chemistry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/menopause-neuropsychiatry.html"
+  to = "/blog/menopause-neuropsychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/modern-psychiatric-pipeline.html"
+  to = "/blog/modern-psychiatric-pipeline/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/mood-stabilizer-medications.html"
+  to = "/blog/mood-stabilizer-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/moral-treatment-asylum-era.html"
+  to = "/blog/moral-treatment-asylum-era/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/motivational-interviewing.html"
+  to = "/blog/motivational-interviewing/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/movement-disorder-exam.html"
+  to = "/blog/movement-disorder-exam/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/natural-methods-depression-anxiety.html"
+  to = "/blog/natural-methods-depression-anxiety/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/neuroscience-foundations.html"
+  to = "/blog/neuroscience-foundations/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/neurotransmitters-receptors.html"
+  to = "/blog/neurotransmitters-receptors/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/neutropenia-psychiatric-medications.html"
+  to = "/blog/neutropenia-psychiatric-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/non-prescription-sleep-aids.html"
+  to = "/blog/non-prescription-sleep-aids/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/novel-mechanisms-schizophrenia-bipolar.html"
+  to = "/blog/novel-mechanisms-schizophrenia-bipolar/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/obesity-weight-loss.html"
+  to = "/blog/obesity-weight-loss/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/obsessive-compulsive-disorder.html"
+  to = "/blog/obsessive-compulsive-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/opioid-use-disorder.html"
+  to = "/blog/opioid-use-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/orexin-sleep-wake-system.html"
+  to = "/blog/orexin-sleep-wake-system/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/organ-dysfunction-psychiatry.html"
+  to = "/blog/organ-dysfunction-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/panic-attacks-gad.html"
+  to = "/blog/panic-attacks-gad/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/parkinsons-disease.html"
+  to = "/blog/parkinsons-disease/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/peptides-biologics-psychiatry.html"
+  to = "/blog/peptides-biologics-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/personality-disorders.html"
+  to = "/blog/personality-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/pharmacogenomics-psychiatry.html"
+  to = "/blog/pharmacogenomics-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/pharmacokinetics.html"
+  to = "/blog/pharmacokinetics/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/phenomenology.html"
+  to = "/blog/phenomenology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/pregnancy-breastfeeding.html"
+  to = "/blog/pregnancy-breastfeeding/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychiatric-ethics.html"
+  to = "/blog/psychiatric-ethics/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychiatric-interview.html"
+  to = "/blog/psychiatric-interview/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychiatric-medication-tremors.html"
+  to = "/blog/psychiatric-medication-tremors/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychoneuroimmunology.html"
+  to = "/blog/psychoneuroimmunology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychosomatic-conditions.html"
+  to = "/blog/psychosomatic-conditions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/psychotherapy-overview.html"
+  to = "/blog/psychotherapy-overview/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/ptsd-cptsd.html"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/reading-journal-articles.html"
+  to = "/blog/reading-journal-articles/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/recommended-chapters-medical-students.html"
+  to = "/blog/recommended-chapters-medical-students/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/renal-impairment-psychopharmacology.html"
+  to = "/blog/renal-impairment-psychopharmacology/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/research-ethics-abuses.html"
+  to = "/blog/research-ethics-abuses/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/schizophrenia.html"
+  to = "/blog/schizophrenia/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/science-of-learning.html"
+  to = "/blog/science-of-learning/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/seasonal-affective-disorder.html"
+  to = "/blog/seasonal-affective-disorder/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/serotonin-syndrome-nms.html"
+  to = "/blog/serotonin-syndrome-nms/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/sleep-medications.html"
+  to = "/blog/sleep-medications/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/sleep-medications-review.html"
+  to = "/blog/sleep-medications-review/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/smoking-cessation.html"
+  to = "/blog/smoking-cessation/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/social-anxiety-phobias.html"
+  to = "/blog/social-anxiety-phobias/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/somatic-symptom-illness-anxiety-disorders.html"
+  to = "/blog/somatic-symptom-illness-anxiety-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/stimulant-substance-disorders.html"
+  to = "/blog/stimulant-substance-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/suicide-risk-assessments.html"
+  to = "/blog/suicide-risk-assessments/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/surrogate-decision-makers.html"
+  to = "/blog/surrogate-decision-makers/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/telepsychiatry.html"
+  to = "/blog/telepsychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/tic-disorders-tourette-syndrome.html"
+  to = "/blog/tic-disorders-tourette-syndrome/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/traumatic-brain-injury.html"
+  to = "/blog/traumatic-brain-injury/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:slug/vitamin-d.html"
+  to = "/blog/vitamin-d/"
+  status = 301
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/handouts/*"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy/index.html"

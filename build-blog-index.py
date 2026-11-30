@@ -222,7 +222,7 @@ def build_index(verbose=True):
             'title': title,
             'desc': desc,
             'keywords': keywords,
-            'url': 'handouts/' + fname,
+            'url': 'handouts/' + (fname[:-5] if fname.endswith('.html') else fname),
             'category': 'Handout',
             'snippet': body[:300].rsplit(' ', 1)[0] if len(body) > 300 else body,
         }

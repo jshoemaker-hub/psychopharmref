@@ -118,7 +118,7 @@
         cat[1].forEach(function (item) {
           var slug = item[0], label = item[1];
           var active = slug === here ? " active" : "";
-          html += '<a class="tt-sn-link' + active + '" href="/handouts/' + slug + '.html">' + label + '</a>';
+          html += '<a class="tt-sn-link' + active + '" href="/handouts/' + slug + '">' + label + '</a>';
         });
       });
     });
