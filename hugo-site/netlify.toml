@@ -63,16 +63,19 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # Canonical-host cleanup.
-# Static HTML that Pretty URLs also serves is canonical WITHOUT .html and
-# WITHOUT a trailing slash: /handouts/<name>, /privacy, /legal-disclaimer,
-# /editorial-policy. Forced 301s use explicit paths. A placeholder glued to
-# ".html" (for example :name.html) matches the whole segment and is not
-# substituted in the target, which is why /blog/:slug/:file.html used to send
-# people to the literal path /blog/:file/.
-# These rules are duplicated in netlify.toml and static/_redirects. _redirects
-# is processed first; the copies must not disagree.
-# /blog/slides/* assets and /blog/page/2/ do not match a chapter-file rule.
-
+# Extensionless, no trailing slash: /handouts/<name>, /privacy,
+# /legal-disclaimer, /editorial-policy.
+# Do not 301 those paths from their own .html file or from a trailing-slash
+# twin in this file. Pretty URLs serves /x from x.html internally, and a
+# forced rule on x.html is reapplied to that rewrite. A forced /x/ -> /x rule
+# also matches /x, so it redirects the canonical URL to itself.
+# netlify/edge-functions/canonical-static.js returns those 301s from the
+# original request path only.
+# Legacy /therapy-tools/* still 301s straight to /handouts/<name>.
+# /blog/<current>/<chapter>.html 301s to /blog/<chapter>/. The target file
+# name is literal because a :file.html placeholder is not substituted.
+# /blog/slides/* and /blog/page/2/ do not match a chapter-file rule.
+# Duplicated in both netlify.toml files. _redirects is processed first.
 [[redirects]]
   from = "/index.html"
   to = "/"
@@ -82,90 +85,6 @@
 [[redirects]]
   from = "/sitemap-manual.xml"
   to = "/sitemap.xml"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/privacy.html/"
-  to = "/privacy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/privacy/index.html"
-  to = "/privacy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/privacy.html"
-  to = "/privacy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/privacy/"
-  to = "/privacy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/legal-disclaimer.html/"
-  to = "/legal-disclaimer"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/legal-disclaimer/index.html"
-  to = "/legal-disclaimer"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/legal-disclaimer.html"
-  to = "/legal-disclaimer"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/legal-disclaimer/"
-  to = "/legal-disclaimer"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/editorial-policy.html/"
-  to = "/editorial-policy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/editorial-policy/index.html"
-  to = "/editorial-policy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/editorial-policy.html"
-  to = "/editorial-policy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/editorial-policy/"
-  to = "/editorial-policy"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/alcohol-use-disorder.html/"
-  to = "/handouts/alcohol-use-disorder"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/alcohol-use-disorder.html"
-  to = "/handouts/alcohol-use-disorder"
   status = 301
   force = true
 
@@ -185,18 +104,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/antihistamines-anticholinergics.html/"
-  to = "/handouts/antihistamines-anticholinergics"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/antihistamines-anticholinergics.html"
-  to = "/handouts/antihistamines-anticholinergics"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/antihistamines-anticholinergics.html/"
   to = "/handouts/antihistamines-anticholinergics"
   status = 301
@@ -210,18 +117,6 @@
   from = "/therapy-tools/antihistamines-anticholinergics/"
   to = "/handouts/antihistamines-anticholinergics"
   status = 301
-
-[[redirects]]
-  from = "/handouts/atypical-antipsychotics.html/"
-  to = "/handouts/atypical-antipsychotics"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/atypical-antipsychotics.html"
-  to = "/handouts/atypical-antipsychotics"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/atypical-antipsychotics.html/"
@@ -239,18 +134,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/behavioral-activation.html/"
-  to = "/handouts/behavioral-activation"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/behavioral-activation.html"
-  to = "/handouts/behavioral-activation"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/behavioral-activation.html/"
   to = "/handouts/behavioral-activation"
   status = 301
@@ -264,18 +147,6 @@
   from = "/therapy-tools/behavioral-activation/"
   to = "/handouts/behavioral-activation"
   status = 301
-
-[[redirects]]
-  from = "/handouts/benzodiazepines.html/"
-  to = "/handouts/benzodiazepines"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/benzodiazepines.html"
-  to = "/handouts/benzodiazepines"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/benzodiazepines.html/"
@@ -293,18 +164,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/boundaries.html/"
-  to = "/handouts/boundaries"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/boundaries.html"
-  to = "/handouts/boundaries"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/boundaries.html/"
   to = "/handouts/boundaries"
   status = 301
@@ -318,18 +177,6 @@
   from = "/therapy-tools/boundaries/"
   to = "/handouts/boundaries"
   status = 301
-
-[[redirects]]
-  from = "/handouts/bupropion.html/"
-  to = "/handouts/bupropion"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/bupropion.html"
-  to = "/handouts/bupropion"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/bupropion.html/"
@@ -347,18 +194,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/calming-anxiety.html/"
-  to = "/handouts/calming-anxiety"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/calming-anxiety.html"
-  to = "/handouts/calming-anxiety"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/calming-anxiety.html/"
   to = "/handouts/calming-anxiety"
   status = 301
@@ -372,18 +207,6 @@
   from = "/therapy-tools/calming-anxiety/"
   to = "/handouts/calming-anxiety"
   status = 301
-
-[[redirects]]
-  from = "/handouts/cannabis-use-disorder.html/"
-  to = "/handouts/cannabis-use-disorder"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/cannabis-use-disorder.html"
-  to = "/handouts/cannabis-use-disorder"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/cannabis-use-disorder.html/"
@@ -401,18 +224,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/carbamazepine.html/"
-  to = "/handouts/carbamazepine"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/carbamazepine.html"
-  to = "/handouts/carbamazepine"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/carbamazepine.html/"
   to = "/handouts/carbamazepine"
   status = 301
@@ -426,18 +237,6 @@
   from = "/therapy-tools/carbamazepine/"
   to = "/handouts/carbamazepine"
   status = 301
-
-[[redirects]]
-  from = "/handouts/clozapine.html/"
-  to = "/handouts/clozapine"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/clozapine.html"
-  to = "/handouts/clozapine"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/clozapine.html/"
@@ -455,18 +254,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/communication.html/"
-  to = "/handouts/communication"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/communication.html"
-  to = "/handouts/communication"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/communication.html/"
   to = "/handouts/communication"
   status = 301
@@ -480,18 +267,6 @@
   from = "/therapy-tools/communication/"
   to = "/handouts/communication"
   status = 301
-
-[[redirects]]
-  from = "/handouts/dementia-behaviors.html/"
-  to = "/handouts/dementia-behaviors"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-behaviors.html"
-  to = "/handouts/dementia-behaviors"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/dementia-behaviors.html/"
@@ -509,18 +284,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/dementia-caregiver-care.html/"
-  to = "/handouts/dementia-caregiver-care"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-caregiver-care.html"
-  to = "/handouts/dementia-caregiver-care"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/dementia-caregiver-care.html/"
   to = "/handouts/dementia-caregiver-care"
   status = 301
@@ -534,18 +297,6 @@
   from = "/therapy-tools/dementia-caregiver-care/"
   to = "/handouts/dementia-caregiver-care"
   status = 301
-
-[[redirects]]
-  from = "/handouts/dementia-communication.html/"
-  to = "/handouts/dementia-communication"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-communication.html"
-  to = "/handouts/dementia-communication"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/dementia-communication.html/"
@@ -563,18 +314,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/dementia-home-safety.html/"
-  to = "/handouts/dementia-home-safety"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-home-safety.html"
-  to = "/handouts/dementia-home-safety"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/dementia-home-safety.html/"
   to = "/handouts/dementia-home-safety"
   status = 301
@@ -588,18 +327,6 @@
   from = "/therapy-tools/dementia-home-safety/"
   to = "/handouts/dementia-home-safety"
   status = 301
-
-[[redirects]]
-  from = "/handouts/dementia-later-stages.html/"
-  to = "/handouts/dementia-later-stages"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-later-stages.html"
-  to = "/handouts/dementia-later-stages"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/dementia-later-stages.html/"
@@ -617,18 +344,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/dementia-planning.html/"
-  to = "/handouts/dementia-planning"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/dementia-planning.html"
-  to = "/handouts/dementia-planning"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/dementia-planning.html/"
   to = "/handouts/dementia-planning"
   status = 301
@@ -642,18 +357,6 @@
   from = "/therapy-tools/dementia-planning/"
   to = "/handouts/dementia-planning"
   status = 301
-
-[[redirects]]
-  from = "/handouts/diet-exercise.html/"
-  to = "/handouts/diet-exercise"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/diet-exercise.html"
-  to = "/handouts/diet-exercise"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/diet-exercise.html/"
@@ -671,18 +374,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/domestic-violence.html/"
-  to = "/handouts/domestic-violence"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/domestic-violence.html"
-  to = "/handouts/domestic-violence"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/domestic-violence.html/"
   to = "/handouts/domestic-violence"
   status = 301
@@ -696,18 +387,6 @@
   from = "/therapy-tools/domestic-violence/"
   to = "/handouts/domestic-violence"
   status = 301
-
-[[redirects]]
-  from = "/handouts/domestic-violence-resources.html/"
-  to = "/handouts/domestic-violence-resources"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/domestic-violence-resources.html"
-  to = "/handouts/domestic-violence-resources"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/domestic-violence-resources.html/"
@@ -725,18 +404,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/exposure-hierarchies.html/"
-  to = "/handouts/exposure-hierarchies"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/exposure-hierarchies.html"
-  to = "/handouts/exposure-hierarchies"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/exposure-hierarchies.html/"
   to = "/handouts/exposure-hierarchies"
   status = 301
@@ -750,18 +417,6 @@
   from = "/therapy-tools/exposure-hierarchies/"
   to = "/handouts/exposure-hierarchies"
   status = 301
-
-[[redirects]]
-  from = "/handouts/gabapentinoids.html/"
-  to = "/handouts/gabapentinoids"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/gabapentinoids.html"
-  to = "/handouts/gabapentinoids"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/gabapentinoids.html/"
@@ -779,18 +434,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/grounding.html/"
-  to = "/handouts/grounding"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/grounding.html"
-  to = "/handouts/grounding"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/grounding.html/"
   to = "/handouts/grounding"
   status = 301
@@ -804,18 +447,6 @@
   from = "/therapy-tools/grounding/"
   to = "/handouts/grounding"
   status = 301
-
-[[redirects]]
-  from = "/handouts/healthy-habits-gratitude.html/"
-  to = "/handouts/healthy-habits-gratitude"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/healthy-habits-gratitude.html"
-  to = "/handouts/healthy-habits-gratitude"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/healthy-habits-gratitude.html/"
@@ -833,18 +464,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/hypnotics.html/"
-  to = "/handouts/hypnotics"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/hypnotics.html"
-  to = "/handouts/hypnotics"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/hypnotics.html/"
   to = "/handouts/hypnotics"
   status = 301
@@ -858,18 +477,6 @@
   from = "/therapy-tools/hypnotics/"
   to = "/handouts/hypnotics"
   status = 301
-
-[[redirects]]
-  from = "/handouts/insomnia-sleep-hygiene.html/"
-  to = "/handouts/insomnia-sleep-hygiene"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/insomnia-sleep-hygiene.html"
-  to = "/handouts/insomnia-sleep-hygiene"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/insomnia-sleep-hygiene.html/"
@@ -887,18 +494,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/lamotrigine.html/"
-  to = "/handouts/lamotrigine"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/lamotrigine.html"
-  to = "/handouts/lamotrigine"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/lamotrigine.html/"
   to = "/handouts/lamotrigine"
   status = 301
@@ -912,18 +507,6 @@
   from = "/therapy-tools/lamotrigine/"
   to = "/handouts/lamotrigine"
   status = 301
-
-[[redirects]]
-  from = "/handouts/lithium.html/"
-  to = "/handouts/lithium"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/lithium.html"
-  to = "/handouts/lithium"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/lithium.html/"
@@ -941,18 +524,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/maois.html/"
-  to = "/handouts/maois"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/maois.html"
-  to = "/handouts/maois"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/maois.html/"
   to = "/handouts/maois"
   status = 301
@@ -966,18 +537,6 @@
   from = "/therapy-tools/maois/"
   to = "/handouts/maois"
   status = 301
-
-[[redirects]]
-  from = "/handouts/methamphetamine-use-disorder.html/"
-  to = "/handouts/methamphetamine-use-disorder"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/methamphetamine-use-disorder.html"
-  to = "/handouts/methamphetamine-use-disorder"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/methamphetamine-use-disorder.html/"
@@ -995,18 +554,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/mirtazapine.html/"
-  to = "/handouts/mirtazapine"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/mirtazapine.html"
-  to = "/handouts/mirtazapine"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/mirtazapine.html/"
   to = "/handouts/mirtazapine"
   status = 301
@@ -1020,18 +567,6 @@
   from = "/therapy-tools/mirtazapine/"
   to = "/handouts/mirtazapine"
   status = 301
-
-[[redirects]]
-  from = "/handouts/mood-tracking.html/"
-  to = "/handouts/mood-tracking"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/mood-tracking.html"
-  to = "/handouts/mood-tracking"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/mood-tracking.html/"
@@ -1049,18 +584,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/nicotine-dependence.html/"
-  to = "/handouts/nicotine-dependence"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/nicotine-dependence.html"
-  to = "/handouts/nicotine-dependence"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/nicotine-dependence.html/"
   to = "/handouts/nicotine-dependence"
   status = 301
@@ -1074,18 +597,6 @@
   from = "/therapy-tools/nicotine-dependence/"
   to = "/handouts/nicotine-dependence"
   status = 301
-
-[[redirects]]
-  from = "/handouts/opioid-use-disorder.html/"
-  to = "/handouts/opioid-use-disorder"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/opioid-use-disorder.html"
-  to = "/handouts/opioid-use-disorder"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/opioid-use-disorder.html/"
@@ -1103,18 +614,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/oxcarbazepine.html/"
-  to = "/handouts/oxcarbazepine"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/oxcarbazepine.html"
-  to = "/handouts/oxcarbazepine"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/oxcarbazepine.html/"
   to = "/handouts/oxcarbazepine"
   status = 301
@@ -1128,18 +627,6 @@
   from = "/therapy-tools/oxcarbazepine/"
   to = "/handouts/oxcarbazepine"
   status = 301
-
-[[redirects]]
-  from = "/handouts/progressive-relaxation.html/"
-  to = "/handouts/progressive-relaxation"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/progressive-relaxation.html"
-  to = "/handouts/progressive-relaxation"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/progressive-relaxation.html/"
@@ -1157,18 +644,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/safety-plan.html/"
-  to = "/handouts/safety-plan"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/safety-plan.html"
-  to = "/handouts/safety-plan"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/safety-plan.html/"
   to = "/handouts/safety-plan"
   status = 301
@@ -1182,18 +657,6 @@
   from = "/therapy-tools/safety-plan/"
   to = "/handouts/safety-plan"
   status = 301
-
-[[redirects]]
-  from = "/handouts/self-care-plan.html/"
-  to = "/handouts/self-care-plan"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/self-care-plan.html"
-  to = "/handouts/self-care-plan"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/self-care-plan.html/"
@@ -1211,18 +674,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/smart-goals.html/"
-  to = "/handouts/smart-goals"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/smart-goals.html"
-  to = "/handouts/smart-goals"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/smart-goals.html/"
   to = "/handouts/smart-goals"
   status = 301
@@ -1236,18 +687,6 @@
   from = "/therapy-tools/smart-goals/"
   to = "/handouts/smart-goals"
   status = 301
-
-[[redirects]]
-  from = "/handouts/snris.html/"
-  to = "/handouts/snris"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/snris.html"
-  to = "/handouts/snris"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/snris.html/"
@@ -1265,18 +704,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/ssris.html/"
-  to = "/handouts/ssris"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/ssris.html"
-  to = "/handouts/ssris"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/ssris.html/"
   to = "/handouts/ssris"
   status = 301
@@ -1290,18 +717,6 @@
   from = "/therapy-tools/ssris/"
   to = "/handouts/ssris"
   status = 301
-
-[[redirects]]
-  from = "/handouts/stimulants.html/"
-  to = "/handouts/stimulants"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/stimulants.html"
-  to = "/handouts/stimulants"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/stimulants.html/"
@@ -1319,18 +734,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/stress-burnout.html/"
-  to = "/handouts/stress-burnout"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/stress-burnout.html"
-  to = "/handouts/stress-burnout"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/stress-burnout.html/"
   to = "/handouts/stress-burnout"
   status = 301
@@ -1344,18 +747,6 @@
   from = "/therapy-tools/stress-burnout/"
   to = "/handouts/stress-burnout"
   status = 301
-
-[[redirects]]
-  from = "/handouts/tcas.html/"
-  to = "/handouts/tcas"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/tcas.html"
-  to = "/handouts/tcas"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/tcas.html/"
@@ -1373,18 +764,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/typical-antipsychotics.html/"
-  to = "/handouts/typical-antipsychotics"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/typical-antipsychotics.html"
-  to = "/handouts/typical-antipsychotics"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/typical-antipsychotics.html/"
   to = "/handouts/typical-antipsychotics"
   status = 301
@@ -1398,18 +777,6 @@
   from = "/therapy-tools/typical-antipsychotics/"
   to = "/handouts/typical-antipsychotics"
   status = 301
-
-[[redirects]]
-  from = "/handouts/understanding-dementia.html/"
-  to = "/handouts/understanding-dementia"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/understanding-dementia.html"
-  to = "/handouts/understanding-dementia"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/understanding-dementia.html/"
@@ -1427,18 +794,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/valproate.html/"
-  to = "/handouts/valproate"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/valproate.html"
-  to = "/handouts/valproate"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/valproate.html/"
   to = "/handouts/valproate"
   status = 301
@@ -1454,18 +809,6 @@
   status = 301
 
 [[redirects]]
-  from = "/handouts/worry-management.html/"
-  to = "/handouts/worry-management"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/handouts/worry-management.html"
-  to = "/handouts/worry-management"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/therapy-tools/worry-management.html/"
   to = "/handouts/worry-management"
   status = 301
@@ -1479,12 +822,6 @@
   from = "/therapy-tools/worry-management/"
   to = "/handouts/worry-management"
   status = 301
-
-[[redirects]]
-  from = "/handouts/:name/"
-  to = "/handouts/:name"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/therapy-tools/:name/"
@@ -2115,3 +1452,67 @@
   from = "/blog/:slug/vitamin-d.html"
   to = "/blog/vitamin-d/"
   status = 301
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/handouts/*"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/privacy/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/legal-disclaimer/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/editorial-policy/index.html"
