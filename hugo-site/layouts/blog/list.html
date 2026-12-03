@@ -43,8 +43,13 @@
 .bpc-excerpt { font-size: 13px; color: var(--text-muted, #6b6050); line-height: 1.6; margin-bottom: 12px; flex-grow: 1; }
 .bpc-cta { font-size: 12px; font-weight: 600; color: var(--accent, #4a7c35); }
 .blog-post-card.hidden-by-search { display: none; }
+.blog-cat-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.blog-cat-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border, #cfc8ba); background: var(--card, #fefcf8); color: var(--text, #231e14); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.blog-cat-chip:hover { border-color: var(--accent, #4a7c35); }
+.blog-cat-chip.is-on { background: var(--text, #231e14); border-color: var(--text, #231e14); color: #fff; }
+.blog-list-empty { margin: 0 0 20px; color: var(--text-muted, #6b6050); font-size: 14px; }
 #blog-list-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(74,124,53,0.15); outline: none; }
 </style>
 
-<script src="{{ "js/blog-list.js" | relURL }}?v=20261024a"></script>
+<script src="{{ "js/blog-list.js" | relURL }}?v=20261203a"></script>
 {{ end }}

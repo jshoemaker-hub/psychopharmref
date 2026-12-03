@@ -3,8 +3,8 @@
 <link rel="stylesheet" href="{{ "css/slides.css" | relURL }}?v=20261028a">
 {{ end }}
 {{ if in .Content "rv-section" }}
-<link rel="stylesheet" href="{{ "css/videos.css" | relURL }}?v=20261013a">
-<script src="{{ "js/videos.js" | relURL }}?v=20261013a" defer></script>
+<link rel="stylesheet" href="{{ "css/videos.css" | relURL }}?v=20261203a">
+<script src="{{ "js/videos.js" | relURL }}?v=20261203a" defer></script>
 {{ end }}
 <style>
 .btn-primary {
@@ -214,6 +214,8 @@ table.dp-cmp td:first-child { font-weight: 600; }
       title="Comments"
       id="comments-iframe"
     ></iframe>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--text-muted,#6b6050);">Comments not loading? <a href="https://blog-comments-peach.vercel.app/embed/{{ .File.ContentBaseName }}" target="_blank" rel="noopener">Open comments</a></p>
+    <noscript><p style="margin:8px 0 0;font-size:13px;">Comments not loading? <a href="https://blog-comments-peach.vercel.app/embed/{{ .File.ContentBaseName }}" target="_blank" rel="noopener">Open comments</a></p></noscript>
   </div>
 
   <footer class="ba-footer">

@@ -546,10 +546,21 @@ function switchSection(id, skipGroupExpand) {
         dataScript.src = 'js/qbank-data.js?v=20261008c';
         dataScript.onload = function() {
           var script = document.createElement('script');
-          script.src = 'js/tools/' + toolId + '.js?v=20261024a';
+          script.src = 'js/tools/' + toolId + '.js?v=20261203a';
           document.body.appendChild(script);
         };
-        dataScript.onerror = function() { console.error('Failed to load qbank-data.js'); };
+        dataScript.onerror = function() {
+          console.error('Failed to load qbank-data.js');
+          window.__qbankLoadFailed = true;
+          var sec = document.getElementById('question-bank');
+          if (!sec || sec.querySelector('.qb-load-error')) return;
+          var p = document.createElement('p');
+          p.className = 'mt-warning qb-load-error';
+          p.textContent = "Couldn't load the question bank. Please refresh.";
+          var header = sec.querySelector('.section-header');
+          if (header) header.insertAdjacentElement('afterend', p);
+          else sec.insertBefore(p, sec.firstChild);
+        };
         document.body.appendChild(dataScript);
       } else if (toolId === 'complementary-meds' && !window.CombinationStrategies) {
         // Complementary-meds needs curated overlays before the tool computes scores.
@@ -598,7 +609,7 @@ function switchSection(id, skipGroupExpand) {
         });
       } else {
         var script = document.createElement('script');
-        script.src = 'js/tools/' + toolId + '.js?v=20261024a';
+        script.src = 'js/tools/' + toolId + '.js?v=' + (toolId === 'question-bank-tool' ? '20261203a' : '20261024a');
         document.body.appendChild(script);
       }
     }
@@ -769,14 +780,19 @@ window.addEventListener('popstate', function (e) {
   __suppressHistory = false;
 });
 
+function medicationsReady() {
+  return typeof MEDICATIONS !== 'undefined' && Array.isArray(MEDICATIONS);
+}
+
 /* ── Class Filter (sidebar checkboxes) ─────────────────────────────────── */
-let activeClasses = new Set(MEDICATIONS.map(m => m.class));
+let activeClasses = new Set(medicationsReady() ? MEDICATIONS.map(m => m.class) : []);
 // Route filter — every route ticked by default, so the table starts unfiltered.
 // A medication is shown when ANY of its routes is still ticked.
 let activeRoutes = new Set(window.Routes ? Object.keys(window.Routes.ROUTES) : []);
 
 document.querySelectorAll('.class-filter').forEach(cb => {
   cb.addEventListener('change', () => {
+    if (!medicationsReady()) return;
     // Hide only classes whose box is unticked, so classes without a checkbox stay visible.
     const unticked = new Set(
       [...document.querySelectorAll('.class-filter:not(:checked)')].map(c => c.value)
@@ -808,8 +824,27 @@ if (routeAllBtn) routeAllBtn.addEventListener('click', () => setRouteFilter(null
 const routeParenteralBtn = document.getElementById('route-filter-parenteral');
 if (routeParenteralBtn) routeParenteralBtn.addEventListener('click', () => setRouteFilter(['lai', 'im', 'iv']));
 
+// A missing data.js must not throw here and skip the rest of startup. The
+// drug table and its filters are the only pieces that depend on MEDICATIONS.
+if (!medicationsReady()) {
+  document.querySelectorAll('.class-filter, .route-filter').forEach(el => { el.disabled = true; });
+  if (routeAllBtn) routeAllBtn.disabled = true;
+  if (routeParenteralBtn) routeParenteralBtn.disabled = true;
+  const drugSection = document.getElementById('drug-table');
+  if (drugSection && !drugSection.querySelector('.meds-load-error')) {
+    const note = document.createElement('p');
+    note.className = 'mt-warning meds-load-error';
+    note.textContent = "Couldn't load the medication list. Please refresh.";
+    const header = drugSection.querySelector('.section-header');
+    if (header) header.insertAdjacentElement('afterend', note);
+    else drugSection.insertBefore(note, drugSection.firstChild);
+  }
+}
+
 /* ── Overview Stats ─────────────────────────────────────────────────────── */
 function renderStats() {
+  const grid = document.getElementById('stats-grid');
+  if (!grid || !medicationsReady()) return;
   const stats = [
     { label: 'Total Medications', value: MEDICATIONS.length },
     { label: 'Antidepressants',   value: MEDICATIONS.filter(m => m.category === 'Antidepressant').length },
@@ -818,7 +853,7 @@ function renderStats() {
     { label: 'Sleep Medications', value: MEDICATIONS.filter(m => m.category === 'Sleep').length },
     { label: 'QT Prolonging',     value: MEDICATIONS.filter(m => m.qtInterval).length },
   ];
-  document.getElementById('stats-grid').innerHTML = stats.map(s =>
+  grid.innerHTML = stats.map(s =>
     `<div class="stat-card"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
   ).join('');
 }
@@ -834,17 +869,22 @@ function initQuickSearch() {
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { dropdown.innerHTML = ''; return; }
+    if (!medicationsReady()) {
+      dropdown.innerHTML = '<div class="search-result-item"><div class="drug-meta">Couldn\'t load the medication list. Please refresh.</div></div>';
+      return;
+    }
     const matches = MEDICATIONS.filter(m =>
       m.name.toLowerCase().includes(q) || m.brandName.toLowerCase().includes(q) ||
       m.class.toLowerCase().includes(q)
     ).slice(0, 8);
+    const safeQ = q.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     dropdown.innerHTML = matches.map(m => `
       <div class="search-result-item" data-id="${m.id}" data-drug-id="${m.id}">
         <div class="drug-name">${m.name} <span class="brand-name">(${m.brandName})</span></div>
         <div class="drug-meta">${m.class} &bull; ${m.category}</div>
       </div>
-    `).join('') || '<div class="search-result-item"><div class="drug-meta">No results</div></div>';
+    `).join('') || '<div class="search-result-item"><div class="drug-meta">No matches for "' + safeQ + '"</div></div>';
   });
 
   dropdown.addEventListener('click', e => {
@@ -1641,6 +1681,7 @@ let sideEffectSort2 = ''; // optional second trait; orders within the primary ri
 let sortDir2 = 1;
 
 function visibleMeds() {
+  if (!medicationsReady()) return [];
   const filtered = MEDICATIONS.filter(m => {
     if (!activeClasses.has(m.class)) return false;
     if (categoryFilter && m.category !== categoryFilter) return false;
@@ -1719,6 +1760,7 @@ function seRiskCell(drug, seKey) {
 }
 
 function renderDrugTable() {
+  if (!medicationsReady()) return;
   const meds  = visibleMeds();
   const tbody = document.getElementById('main-tbody');
   const showSE = !!sideEffectSort;
@@ -1955,7 +1997,7 @@ function p450Cell(drug, enzyme) {
 
 function renderP450Table(catFilter = '') {
   const tbody = document.getElementById('p450-tbody');
-  if (!tbody) return;  // standalone P450 table removed; data now lives in the drug detail modal
+  if (!tbody || !medicationsReady()) return;  // standalone P450 table removed; data now lives in the drug detail modal
   let meds = MEDICATIONS.filter(m => activeClasses.has(m.class));
   if (catFilter) meds = meds.filter(m => m.category === catFilter);
 
@@ -1970,7 +2012,9 @@ function renderP450Table(catFilter = '') {
 
 /* ── Drug Selector for Receptor Charts ──────────────────────────────────── */
 function populateDrugSelect() {
+  if (!medicationsReady()) return;
   const sel = document.getElementById('drug-select');
+  if (!sel) return;
   const groups = {};
   MEDICATIONS.forEach(m => {
     if (!groups[m.category]) groups[m.category] = [];
@@ -2085,10 +2129,12 @@ document.getElementById('drug-select').addEventListener('change', e => {
 
 /* ── Class Bar Chart ────────────────────────────────────────────────────── */
 let barChartInst = null;
-let activeReceptors = new Set(RECEPTOR_LIST);
+let activeReceptors = new Set(typeof RECEPTOR_LIST !== 'undefined' ? RECEPTOR_LIST : []);
 
 function renderReceptorToggles() {
+  if (typeof RECEPTOR_LIST === 'undefined') return;
   const wrap = document.getElementById('receptor-toggles');
+  if (!wrap) return;
   wrap.innerHTML = RECEPTOR_LIST.map(r => {
     const color = getColor(r);
     return `<button class="receptor-toggle-btn active" data-receptor="${r}"
@@ -2349,10 +2395,14 @@ let compareView = 'bar';           // 'bar' | 'pie' | 'heat' | 'tree'
 let compareDrugs = { a: null, b: null };
 
 function populateCompareSelects() {
+  if (!medicationsReady()) return;
+  const selA = document.getElementById('compare-a');
+  const selB = document.getElementById('compare-b');
+  if (!selA || !selB) return;
   const sorted = [...MEDICATIONS].filter(m => m.receptorKi).sort((a,b) => a.name.localeCompare(b.name));
   const opts = sorted.map(m => `<option value="${m.id}">${m.name} (${m.brandName.toUpperCase()})</option>`).join('');
-  document.getElementById('compare-a').innerHTML = '<option value="">-- Select drug --</option>' + opts;
-  document.getElementById('compare-b').innerHTML = '<option value="">-- Select drug --</option>' + opts;
+  selA.innerHTML = '<option value="">-- Select drug --</option>' + opts;
+  selB.innerHTML = '<option value="">-- Select drug --</option>' + opts;
 }
 
 // Receptors where at least one of the two drugs has meaningful affinity.
@@ -2727,8 +2777,10 @@ function jumpToReceptorChart(drugId) {
 let glossarySearch = '';
 
 function renderGlossaryTypeFilters() {
+  if (typeof RECEPTOR_GLOSSARY === 'undefined' || !Array.isArray(RECEPTOR_GLOSSARY)) return;
   const types = [...new Set(RECEPTOR_GLOSSARY.map(r => r.type.split(' (')[0]))];
   const wrap = document.getElementById('glossary-type-filters');
+  if (!wrap) return;
   wrap.innerHTML = types.map(t =>
     `<button class="gtype-btn active" data-type="${t}">${t}</button>`
   ).join('');
@@ -2958,6 +3010,7 @@ function renderQTNonPsychList() {
 
 function renderQTPsychList() {
   const container = document.getElementById('qt-psych-list');
+  if (!container || !medicationsReady()) return;
   const qtMeds = MEDICATIONS.filter(m => m.qtInterval);
   if (!qtMeds.length) { container.innerHTML = '<p style="color:var(--text-muted)">No medications flagged for QT prolongation in the database.</p>'; return; }
   container.innerHTML = qtMeds.map(m => `
@@ -3129,23 +3182,27 @@ function initHomeTicker() {
 }
 
 /* ── Init ───────────────────────────────────────────────────────────────── */
-renderStats();
-initQuickSearch();
-initHomeTicker();
+function runInit(fn) {
+  try { fn(); }
+  catch (err) { console.error(err); }
+}
+runInit(renderStats);
+runInit(initQuickSearch);
+runInit(initHomeTicker);
 // The drug, P450 and receptor-glossary tables hold thousands of elements, so
 // they are built the first time their section is shown, not at page load.
-whenSectionShown('drug-table', renderDrugTable);
-whenSectionShown('p450', renderP450Table);
-populateDrugSelect();
-renderReceptorToggles();
-populateCompareSelects();
-renderGlossaryTypeFilters();
-whenSectionShown('glossary', renderGlossary);
-initFDASearch();
-renderQTNonPsychList();
-renderQTPsychList();
-initMedCompare();
-initMedTaper();
+runInit(function() { whenSectionShown('drug-table', renderDrugTable); });
+runInit(function() { whenSectionShown('p450', renderP450Table); });
+runInit(populateDrugSelect);
+runInit(renderReceptorToggles);
+runInit(populateCompareSelects);
+runInit(renderGlossaryTypeFilters);
+runInit(function() { whenSectionShown('glossary', renderGlossary); });
+runInit(initFDASearch);
+runInit(renderQTNonPsychList);
+runInit(renderQTPsychList);
+runInit(initMedCompare);
+runInit(initMedTaper);
 
 /* ── Refill Calendar ────────────────────────────────────────────────────── */
 
@@ -3481,6 +3538,7 @@ function showRCError(el, msg) {
 
 /* ── Medication Comparison ─────────────────────────────────────────────── */
 function initMedCompare() {
+  if (!medicationsReady()) return;
   const KI_SIG = 1000;   // nM threshold for "significant" receptor affinity
   const KI_CHART = 5000; // show receptor in chart if any drug ≤ this Ki
 
@@ -4415,6 +4473,7 @@ function initMedCompare() {
 
 /* ── Medication Taper / Start Scheduler ─────────────────────────────────── */
 function initMedTaper() {
+  if (!medicationsReady()) return;
 
   // Populate drug dropdowns
   const taperOptions = MEDICATIONS.slice().sort((a,b) => a.name.localeCompare(b.name))

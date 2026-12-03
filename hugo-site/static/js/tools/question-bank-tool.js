@@ -250,17 +250,36 @@
   /* ══════════════════════════════
      SETUP (CATEGORY SELECTION)
   ══════════════════════════════ */
+  var QBANK_WAIT_MS = 8000;
+  var qbankWaitStarted = 0;
+  var QBANK_FAIL = 'Couldn\'t load the question bank. Please refresh.';
+
+  function showQbankFailure() {
+    setupView.innerHTML = '<p style="text-align:center;padding:40px;color:var(--text-muted)">' + QBANK_FAIL + '</p>';
+  }
+
   function showSetup() {
     setupView.style.display = '';
     document.getElementById('qb-quiz-area').style.display = 'none';
     resultsView.style.display = 'none';
 
+    if (window.__qbankLoadFailed) {
+      showQbankFailure();
+      return;
+    }
+
     var data = window.QBANK_DATA;
     if (!data || data.length === 0) {
+      if (!qbankWaitStarted) qbankWaitStarted = Date.now();
+      if (Date.now() - qbankWaitStarted >= QBANK_WAIT_MS) {
+        showQbankFailure();
+        return;
+      }
       setupView.innerHTML = '<p style="text-align:center;padding:40px;color:var(--text-muted)">Loading questions...</p>';
       setTimeout(showSetup, 1000);
       return;
     }
+    qbankWaitStarted = 0;
 
     // Get categories
     var catCounts = {};
@@ -280,21 +299,36 @@
       return a < b ? -1 : (a > b ? 1 : 0);
     });
 
+    var TOPIC_PREVIEW = 8;
     var html = '<h3>Select Topics</h3><div class="qb-cat-grid">';
-    cats.forEach(function (c) {
-      html += '<label class="qb-cat-item">' +
+    cats.forEach(function (c, i) {
+      html += '<label class="qb-cat-item' + (i >= TOPIC_PREVIEW ? ' qb-cat-extra' : '') + '"' + (i >= TOPIC_PREVIEW ? ' hidden' : '') + '>' +
         '<input type="checkbox" class="qb-cat-cb" value="' + c.replace(/"/g, '&quot;') + '" checked>' +
         '<span>' + c + '</span>' +
         '<span class="qb-cat-count">' + catCounts[c] + '</span>' +
         '</label>';
     });
     html += '</div>';
+    if (cats.length > TOPIC_PREVIEW) {
+      html += '<button type="button" class="qb-select-all" id="qb-more-topics" aria-expanded="false">More topics</button>';
+    }
     html += '<div class="qb-setup-actions">' +
       '<button class="qb-select-all" id="qb-toggle-all">Deselect All</button>' +
       '<span class="qb-question-count" id="qb-avail-count">' + data.length + ' questions available</span>' +
       '<button class="qb-btn-primary" id="qb-start-btn">Start Quiz (' + SET_SIZE + ' Questions)</button>' +
       '</div>';
     setupView.innerHTML = html;
+
+    var moreBtn = setupView.querySelector('#qb-more-topics');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        var extras = setupView.querySelectorAll('.qb-cat-extra');
+        var collapsed = extras.length && extras[0].hidden;
+        extras.forEach(function (el) { el.hidden = !collapsed; });
+        moreBtn.textContent = collapsed ? 'Fewer topics' : 'More topics';
+        moreBtn.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      });
+    }
 
     // Toggle all
     setupView.querySelector('#qb-toggle-all').addEventListener('click', function () {
@@ -314,6 +348,8 @@
       var selected = getSelectedCats();
       var count = data.filter(function (q) { return selected.indexOf(q.usmle_category) !== -1; }).length;
       setupView.querySelector('#qb-avail-count').textContent = count + ' questions available';
+      var empty = setupView.querySelector('#qb-empty-msg');
+      if (empty) empty.textContent = '';
     }
 
     // Start
@@ -343,7 +379,24 @@
       return selectedCats.indexOf(q.usmle_category) !== -1 && usedQuestionIds.indexOf(q.id) === -1;
     });
 
-    if (pool.length === 0) return;
+    if (pool.length === 0) {
+      var note = setupView.querySelector('#qb-empty-msg');
+      if (!note) {
+        note = document.createElement('p');
+        note.id = 'qb-empty-msg';
+        note.style.margin = '8px 0 0';
+        note.style.color = 'var(--text-muted)';
+        var actions = setupView.querySelector('.qb-setup-actions');
+        (actions || setupView).appendChild(note);
+      }
+      if (continueMode) {
+        setupView.style.display = '';
+        document.getElementById('qb-quiz-area').style.display = 'none';
+        resultsView.style.display = 'none';
+      }
+      note.textContent = 'No questions match the selected topics.';
+      return;
+    }
 
     shuffle(pool);
     // Shuffle each item's options once, when the quiz set is built, and keep
@@ -574,10 +627,11 @@
   }
 
   function submitComment(q, commentText, statusEl, overlay) {
-    statusEl.textContent = 'Submitting...';
+    statusEl.textContent = 'Sending…';
     statusEl.style.color = 'var(--text-muted)';
     var submitBtn = overlay.querySelector('#qb-comment-submit');
     submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
 
     // ── Supabase insert ──
     // Table: question_comments
@@ -586,6 +640,7 @@
       statusEl.textContent = 'Error: not connected. Please try again.';
       statusEl.style.color = 'var(--red, #c04030)';
       submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Comment';
       return;
     }
 
@@ -602,6 +657,7 @@
         statusEl.textContent = 'Error saving comment. Please try again.';
         statusEl.style.color = 'var(--red, #c04030)';
         submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Comment';
         return;
       }
       // Send email notification via Supabase Edge Function

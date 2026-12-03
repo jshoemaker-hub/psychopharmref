@@ -5318,7 +5318,7 @@ details[open] > .qt-panel-title::before { transform: rotate(90deg); }
 .scale-incomplete { color: var(--text-muted, #6b6050) !important; font-style: italic; background: none !important; }
 
 /* Placeholder for a tool's body while fragments/<section-id>.html loads */
-.tool-fragment { min-height: 50vh; padding: 24px 0; }
+.tool-fragment { min-height: 120px; padding: 24px 0; }
 .tool-fragment-msg { color: var(--text-muted, #6b6050); font-size: 14px; }
 
 /* Headings retagged for a correct outline; sized to match their former h4 look */

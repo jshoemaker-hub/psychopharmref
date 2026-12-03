@@ -6,12 +6,25 @@
 
     // ── Blog content index (loaded from JSON) ────────────────────────────
     var blogContentIndex = null;  // will be an array once loaded
+    var blogIndexPromise = null;
 
-    // Load the pre-built blog content index (cache-busted so newly-added posts appear immediately)
-    fetch('js/blog-index.json?v=20261130a')
-      .then(function(r) { return r.ok ? r.json() : []; })
-      .then(function(data) { blogContentIndex = data; })
-      .catch(function() { blogContentIndex = []; });
+    // One in-flight fetch, started on the first keystroke rather than at page load.
+    function loadBlogIndex() {
+      if (blogContentIndex) return Promise.resolve(blogContentIndex);
+      if (!blogIndexPromise) {
+        blogIndexPromise = fetch('js/blog-index.json?v=20261130a')
+          .then(function(r) { return r.ok ? r.json() : []; })
+          .then(function(data) {
+            blogContentIndex = Array.isArray(data) ? data : [];
+            return blogContentIndex;
+          })
+          .catch(function() {
+            blogContentIndex = [];
+            return blogContentIndex;
+          });
+      }
+      return blogIndexPromise;
+    }
 
     // Build title-only blog index from sidebar links (fallback & category source)
     var blogSidebarMap = {};
@@ -97,7 +110,10 @@
       var timer;
       input.addEventListener('input', function() {
         clearTimeout(timer);
-        timer = setTimeout(function() { doSearch(input, results); }, 120);
+        var pending = loadBlogIndex();
+        timer = setTimeout(function() {
+          pending.then(function() { doSearch(input, results); });
+        }, 120);
       });
 
       input.addEventListener('keydown', function(e) {
@@ -205,7 +221,7 @@
       }
 
       if (totalMatches === 0) {
-        html = '<div class="us-empty">No results for &ldquo;' + escHtml(q) + '&rdquo;</div>';
+        html = '<div class="us-empty">No matches for &ldquo;' + escHtml(q) + '&rdquo;</div>';
       }
 
       results.innerHTML = html;

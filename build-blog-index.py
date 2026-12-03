@@ -249,6 +249,10 @@ def write_index(index):
 
 
 def check_index(index):
+    if len(index) == 0:
+        print('ERROR: blog index contains 0 posts.')
+        return 1
+
     expected = serialize_index(index)
     stale = []
     missing = []

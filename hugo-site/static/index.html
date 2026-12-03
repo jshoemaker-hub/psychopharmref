@@ -46,8 +46,8 @@
   <meta name="apple-mobile-web-app-title" content="PsychoPharmRef">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261123a">
-  <link rel="stylesheet" href="css/newsroom.css?v=20261102a">
+  <link rel="stylesheet" href="css/styles.css?v=20261203a">
+  <link rel="stylesheet" href="css/newsroom.css?v=20261203a">
   <link rel="stylesheet" href="css/mobile-app.css?v=20261112a">
   <!-- Start the front-page feed now; newsroom.js picks up this response -->
   <link rel="preload" href="/news/index.json" as="fetch" crossorigin="anonymous">
@@ -667,6 +667,7 @@
 
     <!-- ── Home Hub (Overview) ────────────────────────────────────────────── -->
     <section id="overview" class="section active">
+<noscript><p class="tool-fragment-msg js-fallback-note">Interactive tools and the question bank need JavaScript. <a href="/tools/">Open the tool pages</a> or <a href="/blog/">browse the chapters</a>.</p></noscript>
       <div class="section-header home-hero-header">
         <h2>PsychoPharmRef</h2>
         <p class="section-sub">A clinical psychopharmacology reference for psychiatrists, residents, and students — drug data, interaction checkers, rating scales, printable forms, patient handouts, and evidence-based chapters, all in one place.</p>
@@ -759,7 +760,7 @@
         <noscript><p><a href="/news/">Read today's psychopharmacology news and features &rarr;</a></p></noscript>
       </section>
       <!-- async, not defer: runs as soon as it arrives instead of waiting for app.js and the data files -->
-      <script async src="js/newsroom.js?v=20261102a"></script>
+      <script async src="js/newsroom.js?v=20261203a"></script>
 
       <!-- Pre-filled so the page does not shift; renderStats() refreshes the counts from data.js -->
       <div class="stats-grid home-stats" id="stats-grid"><div class="stat-card"><div class="stat-value">101</div><div class="stat-label">Total Medications</div></div><div class="stat-card"><div class="stat-value">26</div><div class="stat-label">Antidepressants</div></div><div class="stat-card"><div class="stat-value">26</div><div class="stat-label">Antipsychotics</div></div><div class="stat-card"><div class="stat-value">7</div><div class="stat-label">Mood Stabilizers</div></div><div class="stat-card"><div class="stat-value">9</div><div class="stat-label">Sleep Medications</div></div><div class="stat-card"><div class="stat-value">30</div><div class="stat-label">QT Prolonging</div></div></div>
@@ -1049,6 +1050,7 @@
 
     <!-- ── Drug Database ─────────────────────────────────────────────────── -->
     <section id="drug-table" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/drug-database/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Drug Database</h2>
         <div class="table-controls">
@@ -1258,6 +1260,7 @@
 
     <!-- ── P450 Interactions ────────────────────────────── -->
     <section id="p450" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/p450-interactions/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>P450 Interactions</h2>
         <p class="section-sub">CYP enzyme interactions for all medications. S = Substrate &bull; Inhibitor strength shown in color &bull; Ind = Inducer</p>
@@ -1310,6 +1313,7 @@
 
     <!-- ── Receptor Binding ──────────────────────────────────────────────── -->
     <section id="receptor-binding" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/receptor-binding/">Open this tool's page</a>.</p></noscript>
       <div class="psy-tabs" role="tablist">
         <button type="button" class="psy-tab" data-target="tolerability-compare">Tolerability</button>
         <button type="button" class="psy-tab" data-target="med-compare">Med Comparison</button>
@@ -1529,6 +1533,7 @@
 
     <!-- ── Receptor Glossary ─────────────────────────────────────────────── -->
     <section id="glossary" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/receptor-glossary/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Receptor Glossary</h2>
         <p class="section-sub">Clinical effects of receptor activation or inhibition. Expand any receptor for a full breakdown of benefits and side effects.</p>
@@ -1564,6 +1569,7 @@
     </section>
 
     <section id="pk-curves" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/pk-curves/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Pharmacokinetic Curve Comparison</h2>
         <p class="section-sub">Compare estimated plasma concentration curves across medications. Select a category, then choose up to 8 drugs to overlay. Peak height is scaled by primary receptor binding affinity (lower Ki = stronger binding = taller peak). The dot on each curve marks one half-life after peak concentration.</p>
@@ -1656,6 +1662,7 @@
     </section><!-- end pk-curves -->
 
     <section id="price-compare" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/price-comparison/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Medication Price Comparison</h2>
         <p class="section-sub">Cash prices for common strengths from Mark Cuban Cost Plus Drugs and HealthWarehouse, with the CMS NADAC wholesale cost shown as a reference point. Each row lists the strength and quantity priced (based on usual dosing, roughly a 30-day supply).</p>
@@ -1797,6 +1804,7 @@
 
     <!-- ── QT Risk Tool ──────────────────────────────────────────────────── -->
     <section id="qt-risk" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/qt-risk-calculator/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>QT Prolongation Risk Tool</h2>
         <p class="section-sub">QTc calculator, Tisdale risk scoring, drug reference lists, and monitoring guidance. For educational use — always verify with current clinical resources.</p>
@@ -2014,6 +2022,7 @@
 
     <!-- ── Refill Calendar ───────────────────────────────────────────────── -->
     <section id="refill-calendar" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/refill-calendar/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Refill Calendar</h2>
         <p class="section-sub">Tools for tracking controlled and restricted medication fills — days between dates, usage analysis, and refill date projection.</p>
@@ -2156,6 +2165,7 @@
 
     <!-- ── Cognitive Domains ─────────────────────────────────────────────── -->
     <section id="cog-domains" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cognitive-domains/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Cognitive Domains</h2>
         <p class="section-sub">Cognitive domains, standardized screening instruments, and clinical interpretation.</p>
@@ -2718,6 +2728,7 @@
 
     <!-- ── Brain Regions ─────────────────────────────────────────────────── -->
     <section id="brain-regions" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/brain-regions/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Brain Regions in Neuropsychiatric Disorders</h2>
         <p class="section-sub">Neuroanatomical correlates of major psychiatric and neurological diagnoses.</p>
@@ -3195,6 +3206,7 @@
     </section><!-- end brain-regions -->
 
     <section id="brain-explorer" data-lazy-tool="brain-explorer" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/brain-explorer-3d/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>3D Brain Explorer</h2>
         <p class="section-sub">Interactive, expert-segmented 3D neuroanatomy for the structures that matter in psychopharmacology. Click a structure to see its role and jump to the related circuit or region.</p>
@@ -3203,6 +3215,7 @@
 </section><!-- end brain-explorer -->
 
     <section id="cell-types" data-lazy-tool="cell-types" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cellular-neuroscience/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Cellular Neuroscience</h2>
         <p class="section-sub">The nerve and glial cells that matter in psychiatry &mdash; where they live, how they work normally, what goes wrong, and how a fever, a sodium of 118, or an arterial pH of 7.52 changes what they do.</p>
@@ -3214,6 +3227,7 @@
 
     <!-- ── Medication Comparison ─────────────────────────────────────────── -->
     <section id="med-compare" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/medication-comparison/">Open this tool's page</a>.</p></noscript>
       <div class="psy-tabs" role="tablist">
         <button type="button" class="psy-tab" data-target="tolerability-compare">Tolerability</button>
         <button type="button" class="psy-tab active" data-target="med-compare">Med Comparison</button>
@@ -3283,6 +3297,7 @@
 
     <!-- ── Tolerability Comparison ──────────────────────────── -->
     <section id="tolerability-compare" data-lazy-tool="tolerability-compare" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/tolerability-comparison/">Open this tool's page</a>.</p></noscript>
       <div class="psy-tabs" role="tablist">
         <button type="button" class="psy-tab active" data-target="tolerability-compare">Tolerability</button>
         <button type="button" class="psy-tab" data-target="med-compare">Med Comparison</button>
@@ -3297,6 +3312,7 @@
 
     <!-- ── Find Similar Medications ──────────────────────────────────────── -->
     <section id="similar-meds" data-lazy-tool="similar-meds" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/similar-meds-finder/">Open this tool's page</a>.</p></noscript>
       <div class="psy-tabs psy-tabs--feature" role="tablist">
         <button type="button" class="psy-tab active" data-target="similar-meds">Find Similar</button>
         <button type="button" class="psy-tab" data-target="complementary-meds">Find Complementary</button>
@@ -3310,6 +3326,7 @@
 
     <!-- ── FDA Indication Search ─────────────────────────────────────────── -->
     <section id="fda-indication" data-lazy-tool="fda-indication" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/fda-indication-search/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>FDA Indication Search</h2>
         <p class="section-sub">Type a diagnosis &mdash; the agents carrying an FDA-approved label for it are listed, grouped by indication and phase. Add a phase or subtype to narrow the results: <em>Bipolar II</em>, <em>bipolar maintenance</em>, <em>acute mania</em>, <em>bipolar depression</em>. Acronyms work too (MDD, OCD, GAD, PTSD).</p>
@@ -3319,6 +3336,7 @@
 
     <!-- ── Find Complementary Medications ────────────────────────────────── -->
     <section id="complementary-meds" data-lazy-tool="complementary-meds" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/complementary-medications/">Open this tool's page</a>.</p></noscript>
       <div class="psy-tabs psy-tabs--feature" role="tablist">
         <button type="button" class="psy-tab" data-target="similar-meds">Find Similar</button>
         <button type="button" class="psy-tab active" data-target="complementary-meds">Find Complementary</button>
@@ -3332,6 +3350,7 @@
 
     <!-- ── Chem Structure ────────────────────────────────────────────────── -->
     <section id="chem-structure" data-lazy-tool="chem-structure-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/chem-structure-comparison/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Chem Structure</h2>
         <p class="section-sub">Compare two psychotropic drugs side by side &mdash; their 2D structures, molecular properties, and the fat/water, protein-binding, and receptor-binding regions that shape their behavior. Built-in lineages show how each newer-generation agent was chemically re-engineered from an older one, and why the change was expected to help.</p>
@@ -3341,6 +3360,7 @@
 
     <!-- ── Medication Taper / Start ──────────────────────────────────────── -->
     <section id="med-taper" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/taper-start-planner/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Medication Taper / Start Scheduler</h2>
         <p class="section-sub">Generate a dose titration or tapering schedule for psychiatric medications.</p>
@@ -3575,6 +3595,7 @@
          CDR DEMENTIA STAGING TOOL
          ══════════════════════════════════════════════════════════════════════ -->
     <section id="cdr-tool" data-lazy-tool="cdr-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cdr-staging/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Clinical Dementia Rating (CDR) Staging Tool</h2>
         <p class="section-sub">Interactive CDR calculator with box scores, global CDR derivation per Morris (1993) scoring algorithm, CDR Sum of Boxes (CDR-SB), and clinical staging interpretation.</p>
@@ -3586,6 +3607,7 @@
          ASD SEVERITY RATING TOOL
          ══════════════════════════════════════════════════════════════════════ -->
     <section id="asd-tool" data-lazy-tool="asd-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/asd-severity-levels/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Autism Spectrum Disorder Severity Rating Tool</h2>
         <p class="section-sub">DSM-5 severity level assessment across both core domains (Social Communication and Restricted/Repetitive Behaviors), with clinical interpretation, support needs mapping, and screening instrument guidance.</p>
@@ -3595,6 +3617,7 @@
 
     <!-- ── Suicide Risk Assessment Tools ── -->
     <section id="suicide-risk-tools" data-lazy-tool="suicide-risk-tools" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/suicide-risk-assessment/">Open this tool's page</a>.</p></noscript>
       <div class="section-header">
         <h2>Suicide Risk Assessment Tools</h2>
         <p>Clinical screening instruments for suicide ideation, behavior, and risk stratification. Three validated assessment approaches: C-SSRS Screen (rapid screening), C-SSRS Full Risk Assessment (comprehensive), and Risk/Protective Factors Framework (AFSP).</p>
@@ -3604,6 +3627,7 @@
 
     <!-- ── SLUMS Examination Tool ── -->
     <section id="slums-tool" data-lazy-tool="slums-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/slums-exam/">Open this tool's page</a>.</p></noscript>
       <!-- Section Header -->
       <div class="section-header">
         <h2>SLUMS Examination</h2>
@@ -3614,6 +3638,7 @@
 
 <br>
 <section id="panss-tool" data-lazy-tool="panss-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/panss-calculator/">Open this tool's page</a>.</p></noscript>
   <div class="ps-section-header section-header">
     <h2>PANSS (Positive and Negative Syndrome Scale)</h2>
     <p>Standardized clinical assessment for schizophrenia and psychosis symptom severity. Two validated approaches: PANSS-6 (brief 6-item screening) and PANSS-30 (full 30-item assessment with Positive, Negative, and General Psychopathology subscales plus Marder factor analysis).</p>
@@ -3623,6 +3648,7 @@
 
 <br>
 <section id="bfcrs-tool" data-lazy-tool="bfcrs-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/bfcrs-catatonia/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Bush-Francis Catatonia Rating Scale (BFCRS)</h2>
     <p>Standardized bedside assessment for catatonia. Two approaches: 14-item Catatonia Screening Instrument (CSI) for rapid detection, and full 23-item severity rating scale (CRS) with subtype classification and malignant catatonia screening.</p>
@@ -3631,6 +3657,7 @@
 </section><!-- end bfcrs-tool -->
 
 <section id="cidi-tool" data-lazy-tool="cidi-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cidi-bipolar-screen/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>CIDI 3.0 Bipolar Screening Scale</h2>
     <p>
@@ -3641,6 +3668,7 @@
 </section><!-- end cidi-tool -->
 
 <section id="pcl5-tool" data-lazy-tool="pcl5-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/pcl5-ptsd/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>PCL-5 (PTSD Checklist for DSM-5)</h2>
     <p>A 20-item self-report measure assessing PTSD symptoms according to DSM-5 criteria. Items are rated 0-4 based on distress in the past month. Total scores range from 0-80, with scores ≥33 suggesting possible PTSD diagnosis.</p>
@@ -3650,6 +3678,7 @@
 
 
 <section id="ymrs-tool" data-lazy-tool="ymrs-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/ymrs-mania/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>YMRS (Young Mania Rating Scale)</h2>
     <p>
@@ -3664,6 +3693,7 @@
 
 
 <section id="ybocs-tool" data-lazy-tool="ybocs-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/ybocs-ocd/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Y-BOCS (Yale-Brown Obsessive Compulsive Scale)</h2>
     <p>Comprehensive assessment of obsessive-compulsive symptoms and severity. The Y-BOCS includes a symptom checklist to identify current and past obsessions and compulsions, plus a 10-item severity scale (items 1–10) that measures time occupied, interference, distress, resistance, and control. Supplemental items (1b, 6b) and investigational items (11–19) provide additional clinical context but are not included in the total score.</p>
@@ -3672,6 +3702,7 @@
 </section><!-- end ybocs-tool -->
 
 <section id="aims-tool" data-lazy-tool="aims-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/aims-dyskinesia/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>AIMS (Abnormal Involuntary Movement Scale)</h2>
     <p>Standardized assessment tool for detecting and monitoring tardive dyskinesia and other abnormal involuntary movements. A positive screen (Schooler–Kane: ≥2 on two or more of items 1–7, or ≥3 on any one) suggests need for further evaluation. Administer the complete examination procedure for accurate assessment.</p>
@@ -3679,6 +3710,7 @@
 <div class="tool-fragment" data-fragment="aims-tool" aria-busy="true"><p class="tool-fragment-msg">Loading…</p></div>
 </section><!-- end aims-tool -->
 <section id="mda-tool" data-lazy-tool="mda-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/movement-disorder-exam/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Movement Disorder Assessment</h2>
     <p>A structured bedside phenomenology exam: describe every movement on the seven descriptive axes, match a signature to a category, and copy a description-first chart note. Built on <em>The Movement Disorder Examination: A Region-by-Region Phenomenology Atlas</em>. A documentation aid, not a diagnostic device.</p>
@@ -3688,6 +3720,7 @@
 
 <!-- ── BPRS Tool ─────────────────────────────────────────────────────────── -->
 <section id="bprs-tool" data-lazy-tool="bprs-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/bprs-psychiatric-rating/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>BPRS (Brief Psychiatric Rating Scale)</h2>
     <p>18-item clinician-rated scale for psychiatric symptom severity. Each item scored 0 (not assessed) to 7 (extremely severe). Validated severity anchors: mildly ill &asymp;&nbsp;31, moderately ill &asymp;&nbsp;41, markedly ill &asymp;&nbsp;53 (Leucht et al., 2005).</p>
@@ -3698,6 +3731,7 @@
 
 
 <section id="adl-tool" data-lazy-tool="adl-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/adl-iadl-functional/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>ADL / IADL Functional Assessment</h2>
     <p>Evaluate activities of daily living (ADL) and instrumental activities of daily living (IADL) to assess functional independence and care needs.</p>
@@ -3708,6 +3742,7 @@
 
 <!-- ── Aid to Capacity Evaluation (ACE) ─────────────────────────────── -->
 <section id="ace-tool" data-lazy-tool="ace-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/ace-capacity-evaluation/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Aid to Capacity Evaluation (ACE)</h2>
     <p>Structured 7-domain assessment of decision-specific capacity for a medical decision (Etchells et al., Joint Centre for Bioethics, University of Toronto). Yields an EMR-ready note and a printable blank form.</p>
@@ -3718,6 +3753,7 @@
 
 <!-- ── MSI-BPD ─────────────────────────────────────────────────────── -->
 <section id="msibpd-tool" data-lazy-tool="msibpd-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/msi-bpd-screen/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>McLean Screening Instrument for BPD (MSI-BPD)</h2>
     <p>10-item self-report screening tool for Borderline Personality Disorder. A score of 7 or higher warrants further diagnostic evaluation.</p>
@@ -3727,6 +3763,7 @@
 
 <!-- ── PHQ-9 (Patient Health Questionnaire-9) ───────────────────────── -->
 <section id="phq9-tool" data-lazy-tool="phq9-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/phq9-depression/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>PHQ-9 (Patient Health Questionnaire-9)</h2>
     <p>Validated 9-item depression screening and severity tool. Scores range 0–27 with five severity bands. Generates an EMR-ready summary.</p>
@@ -3736,6 +3773,7 @@
 
 <!-- ── GAD-7 (Generalized Anxiety Disorder 7-item Scale) ─────────────── -->
 <section id="gad7-tool" data-lazy-tool="gad7-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/gad7-anxiety/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>GAD-7 (Generalized Anxiety Disorder 7-item Scale)</h2>
     <p>Validated 7-item anxiety screening and severity tool. Scores range 0–21 with four severity bands. At ≥10 it also detects panic disorder, social anxiety, and PTSD with moderate sensitivity (about 66–74%; Kroenke 2007). Generates an EMR-ready summary.</p>
@@ -3746,6 +3784,7 @@
 
 <!-- ── DSM-5-TR Substance Use Disorder Tool ─────────────────────────────── -->
 <section id="sud-tool" data-lazy-tool="sud-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/dsm5-substance-use-disorder/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>DSM-5-TR Substance Use Disorder Tool</h2>
     <p>Select a substance; the 11 DSM-5-TR criteria populate with substance-specific examples. Generates an EMR-ready text summary on completion.</p>
@@ -3754,6 +3793,7 @@
 </section><!-- end sud-tool -->
 
 <section id="med-history-tool" data-lazy-tool="med-history-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/medication-history-form/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Medication History Form</h2>
     <p>Comprehensive psychiatric medication history — documents prior trials, experiences, side effects, and generates a structured EMR-ready summary with failed-trial overlap analysis.</p>
@@ -3762,6 +3802,7 @@
 </section><!-- end med-history-tool -->
 
 <section id="ciwa-tool" data-lazy-tool="ciwa-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/ciwa-alcohol-withdrawal/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>CIWA-Ar (Alcohol Withdrawal Assessment)</h2>
     <p>The Clinical Institute Withdrawal Assessment for Alcohol, Revised (CIWA-Ar) is a 10-item, clinician-rated tool for assessing severity of acute alcohol withdrawal. Total score ranges from 0 to 67. Higher scores indicate more severe withdrawal and greater risk for seizures and delirium tremens. Commonly used to guide symptom-triggered benzodiazepine dosing protocols.</p>
@@ -3771,6 +3812,7 @@
 
 
 <section id="cows-tool" data-lazy-tool="cows-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cows-opioid-withdrawal/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>COWS (Clinical Opiate Withdrawal Scale)</h2>
     <p>The Clinical Opiate Withdrawal Scale (COWS) is an 11-item clinician-administered instrument that reproducibly rates common signs and symptoms of opiate withdrawal. It is used to quantify withdrawal severity, monitor trajectory, and guide the timing of buprenorphine induction. Total score ranges approximately 0–48; severity bands: 5–12 mild, 13–24 moderate, 25–36 moderately severe, &gt;36 severe.</p>
@@ -3779,6 +3821,7 @@
 </section><!-- end cows-tool -->
 
 <section id="caffeine-tool" data-lazy-tool="caffeine-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/caffeine-intake-calculator/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>24-Hour Caffeine Intake Calculator</h2>
     <p>Document the caffeine-containing products a patient used over a 24-hour period to estimate total caffeine intake in milligrams. Per-serving values are typical estimates and can be edited to match a specific brand or brew strength.</p>
@@ -3787,6 +3830,7 @@
 </section><!-- end caffeine-tool -->
 
 <section id="thc-tool" data-lazy-tool="thc-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/thc-intake-calculator/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>24-Hour THC Intake Calculator</h2>
     <p>Document the cannabis products a patient used over a 24-hour period to estimate total THC content in milligrams. Flower, vape oil and concentrate are entered as amount &times; potency; edibles, beverages and tinctures are entered as milligrams per unit &times; units.</p>
@@ -3795,6 +3839,7 @@
 </section><!-- end thc-tool -->
 
 <section id="alcohol-tool" data-lazy-tool="alcohol-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/alcohol-intake-calculator/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>24-Hour Alcohol Intake Calculator</h2>
     <p>Document the alcoholic beverages a patient used over a 24-hour period to total US standard drinks and grams of ethanol. Preset volumes and ABV are editable to match the actual drink.</p>
@@ -3803,6 +3848,7 @@
 </section><!-- end alcohol-tool -->
 
 <section id="anticholinergic-tool" data-lazy-tool="anticholinergic-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/anticholinergic-burden/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Anticholinergic Burden Assessment</h2>
     <p>Build a patient’s medication list from a searchable library of anticholinergic agents to see the cumulative burden on two validated scales — the Anticholinergic Cognitive Burden (ACB) scale and the Anticholinergic Risk Scale (ARS) — with older-adult (≥65) flags and an EMR-ready report.</p>
@@ -3815,6 +3861,7 @@
 
 <!-- ── ASRS v1.1 ─────────────────────────────────────────────────────── -->
 <section id="asrs-tool" data-lazy-tool="asrs-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/asrs-adult-adhd/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Adult ADHD Self-Report Scale (ASRS v1.1)</h2>
     <p>18-item screening tool for adult ADHD. Part A (6 items) is the primary screener; Part B (12 items) provides supplemental diagnostic information.</p>
@@ -3825,6 +3872,7 @@
 
 <!-- ── Epworth Sleepiness Scale ─────────────────────────────────────── -->
 <section id="ess-tool" data-lazy-tool="ess-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/ess-sleepiness/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Epworth Sleepiness Scale (ESS)</h2>
     <p>Assess daytime sleepiness across 8 common situations. A simple screening tool to identify excessive daytime somnolence.</p>
@@ -3834,6 +3882,7 @@
 
 <!-- ── Insomnia Severity Index (ISI) ───────────────── -->
 <section id="isi-tool" data-lazy-tool="isi-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/isi-insomnia/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Insomnia Severity Index (ISI)</h2>
     <p>Seven-item self-report measure of insomnia severity over the past two weeks (Morin). Total 0&ndash;28 across four severity bands. First-line treatment for chronic insomnia is <a href="#" data-go="cbti-insomnia">CBT-I</a>.</p>
@@ -3842,6 +3891,7 @@
 </section><!-- end isi-tool -->
 
 <section id="bat-tool" data-lazy-tool="bat-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/bat-burnout/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Burnout Assessment Tool (BAT)</h2>
     <p>
@@ -3856,6 +3906,7 @@
 </section><!-- end bat-tool -->
 
 <section id="frailty-tool" data-lazy-tool="frailty-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/smi-frail-20-medical-frailty/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>SMI-FRAIL-20: Medical Frailty Documentation Tool</h2>
     <p>
@@ -3869,6 +3920,7 @@
 </section><!-- end frailty-tool -->
 
 <section id="dv-tool" data-lazy-tool="dv-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/dv-ipv-assessment/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>DV / IPV Assessment</h2>
     <p>
@@ -3882,6 +3934,7 @@
 </section><!-- end dv-tool -->
 
 <section id="aq-tool" data-lazy-tool="aq-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/aq-autism-screening/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Autism Screening (AQ)</h2>
     <p>
@@ -3897,6 +3950,7 @@
 </section><!-- end aq-tool -->
 
 <section id="sleep-aids-tool" data-lazy-tool="sleep-aids-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/otc-sleep-aids-comparison/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>OTC &amp; Non-Prescription Sleep Aid Comparison</h2>
     <p>Compare non-prescription sleep aids side by side &mdash; OTC antihistamines, melatonin, herbals, minerals and amino acids, and cannabis &mdash; by mechanism, typical dose, onset/duration, evidence grade, key risks, and interactions. Filter by category or evidence and flag agents to avoid in older adults.</p>
@@ -3905,6 +3959,7 @@
 </section><!-- end sleep-aids-tool -->
 
 <section id="fatigue-workup-tool" data-lazy-tool="fatigue-workup-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/fatigue-low-energy-workup/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Fatigue / Low Energy Workup</h2>
     <p>A tiered symptom and red-flag checklist that builds a suggested laboratory workup and differential for low energy, with an urgent-evaluation flag for red flags and an EMR-ready summary. Covers non-psychiatric causes across every organ system.</p>
@@ -3923,6 +3978,7 @@
 
 <!-- ── Flagship Module: Behavioral Activation for Depression ──────────── -->
 <section id="ba-depression" data-lazy-tool="ba-depression" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/behavioral-activation-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 3 &mdash; Behavioral Activation &amp; CBT for Depression</h2>
     <p class="section-sub">A practical how-to for delivering Behavioral Activation, with interactive worksheets and goal-setting tools. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/ba-depression-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a> &nbsp;&middot;&nbsp; <a href="#" data-go="isi-tool">Measure baseline severity with the ISI &rarr;</a></p>
@@ -3932,6 +3988,7 @@
 
 <!-- ── Module 4: Exposure-Based CBT for Anxiety ──────────────────────── -->
 <section id="exposure-anxiety" data-lazy-tool="exposure-anxiety" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/exposure-erp-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 4 &mdash; Exposure-Based CBT for Anxiety Disorders (incl. ERP for OCD)</h2>
     <p class="section-sub">A practical how-to for delivering exposure therapy with the inhibitory-learning model, with interactive worksheets and goal-setting tools. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/exposure-anxiety-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3941,6 +3998,7 @@
 
 <!-- ── Module 2: ABA for Autism Spectrum Disorder ────────────────────── -->
 <section id="aba-autism" data-lazy-tool="aba-autism" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/aba-autism-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 2 &mdash; ABA &amp; Naturalistic Approaches for Autism Spectrum Disorder</h2>
     <p class="section-sub">A practical, assent-based, neurodiversity-affirming how-to for Discrete Trial Training, PRT/ESDM, and function-based support, with interactive worksheets. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/aba-autism-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3950,6 +4008,7 @@
 
 <!-- ── Module 6: CBT for Psychosis (CBTp) ────────────────────────────── -->
 <section id="cbtp-psychosis" data-lazy-tool="cbtp-psychosis" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cbtp-psychosis-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 6 &mdash; CBT for Psychosis (CBTp) &amp; Related Approaches for Schizophrenia</h2>
     <p class="section-sub">A practical, collaborative, normalizing how-to for CBTp &mdash; formulation, working with voices and beliefs, functioning goals, and staying-well planning, with interactive worksheets. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/cbtp-psychosis-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3959,6 +4018,7 @@
 
 <!-- ── Module 1: Foundations ─────────────────────────────────────────── -->
 <section id="foundations" data-lazy-tool="foundations" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cbt-foundations-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 1 &mdash; Foundational Principles of Behavioral &amp; Cognitive-Behavioral Therapy</h2>
     <p class="section-sub">The shared core: behavioral &amp; cognitive principles, functional analysis, case formulation, session structure, measurement, and Socratic method. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/foundations-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3968,6 +4028,7 @@
 
 <!-- ── Module 5: Anger Management & PMT ──────────────────────────────── -->
 <section id="anger-pmt" data-lazy-tool="anger-pmt" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/anger-management-pmt-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 5 &mdash; CBT for Anger Management &amp; Parent Management Training</h2>
     <p class="section-sub">Two routes to reducing anger, irritability, and aggression: CBT for anger (adults/adolescents) and PMT for caregivers, with interactive worksheets. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/anger-pmt-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3977,6 +4038,7 @@
 
 <!-- ── Module 7: Integration & Implementation ────────────────────────── -->
 <section id="integration" data-lazy-tool="integration" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/integration-implementation-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 7 &mdash; Integration, Advanced Topics &amp; Implementation</h2>
     <p class="section-sub">Sequencing therapies, combining with medication, fidelity &amp; supervision, telehealth &amp; stepped care, and a capstone action plan. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/integration-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3986,6 +4048,7 @@
 
 <!-- ── Module 8: EMDR for Trauma & PTSD ──────────────────────────────── -->
 <section id="emdr-trauma" data-lazy-tool="emdr-trauma" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/emdr-trauma-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 8 &mdash; EMDR Therapy for Trauma &amp; PTSD</h2>
     <p class="section-sub">A practical how-to for the eight-phase EMDR protocol &mdash; target sequencing, stabilization &amp; resourcing, NC/PC and SUDS/VOC assessment, and set-by-set reprocessing, with interactive worksheets. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/emdr-trauma-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -3995,6 +4058,7 @@
 
 <!-- ── Module 9: CBT for Insomnia (CBT-I) ────────────────── -->
 <section id="cbti-insomnia" data-lazy-tool="cbti-insomnia" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/cbti-insomnia-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 9 &mdash; CBT for Insomnia (CBT-I)</h2>
     <p class="section-sub">A practical how-to for delivering first-line CBT for chronic insomnia &mdash; the 3-P formulation, sleep restriction with weekly titration, stimulus control, and cognitive restructuring, with interactive worksheets and a live sleep-efficiency calculator. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/cbti-insomnia-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -4004,6 +4068,7 @@
 
 <!-- ── Module 10: Marriage & Couples Therapy ─────────────────────────── -->
 <section id="couples-therapy" data-lazy-tool="couples-therapy" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This tool needs JavaScript. <a href="/tools/couples-therapy-course/">Open this tool's page</a>.</p></noscript>
   <div class="section-header">
     <h2>Module 10 &mdash; Marriage &amp; Couples Therapy</h2>
     <p class="section-sub">A practical how-to for treating marriage and other committed couples: safety and assessment, the major evidence-based models, couple-based protocols for individual disorders, and the ethics of secrets and documentation, with interactive worksheets. <a href="#" data-go="therapy-course">&larr; Back to course overview</a> &nbsp;&middot;&nbsp; <a href="/worksheets/couples-therapy-worksheets.pdf" download title="Blank fill-by-hand worksheets (PDF)">&#8595; Download blank worksheets (PDF)</a></p>
@@ -4013,6 +4078,7 @@
 
 <!-- ── Question Bank ──────────────────────────────────────────────────── -->
 <section id="question-bank" data-lazy-tool="question-bank-tool" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">The question bank needs JavaScript. <a href="/tools/psychiatry-question-bank/">Open the question bank page</a> or <a href="/blog/">browse the chapters</a>.</p></noscript>
   <div class="section-header">
     <h2>Question Bank</h2>
     <p class="section-sub">1,494 USMLE-style psychiatry questions across 32 categories and 120 source chapters. Sign in to start a quiz.</p>
@@ -4459,6 +4525,7 @@
 
     <!-- ── Chapters Index ─────────────────────────────────────────────────── -->
     <section id="blog-index" class="section">
+<noscript><p class="tool-fragment-msg js-fallback-note">This chapter list needs JavaScript. <a href="/blog/">Browse the chapters</a>.</p></noscript>
       <div class="section-header">
         <h2>Chapters</h2>
         <p class="section-sub">124 evidence-based clinical articles on psychopharmacology, psychiatric disorders, clinical practice, and more.</p>
@@ -4629,7 +4696,7 @@
         <p class="ct-note">Your email is used only to respond to your message and is never shared or stored beyond what is necessary for correspondence. No attachments are accepted.</p>
       </div>
 
-      <script defer src="js/contact.js?v=20260719d"></script>
+      <script defer src="js/contact.js?v=20261203a"></script>
     </section><!-- end contact -->
 
   </main>
@@ -4680,12 +4747,12 @@
   <script defer src="js/bhi-references.js?v=20261002a"></script>
   <script defer src="js/tools/print-forms.js?v=20261024a"></script>
   <script defer src="js/actions.js?v=20261024a"></script>
-  <script defer src="js/app.js?v=20261122a"></script>
+  <script defer src="js/app.js?v=20261203a"></script>
   <script defer src="js/diagnoses-data.js?v=20261002b"></script>
   <script defer src="js/diagnoses-page.js?v=20261002a"></script>
   <script defer src="js/glossary-data.js?v=20261016a"></script>
   <script defer src="js/glossary-page.js?v=20261023a"></script>
-  <script defer src="js/search.js?v=20261130a"></script>
+  <script defer src="js/search.js?v=20261203a"></script>
   <script defer src="js/mobile-app.js?v=20261112a"></script>
 </body>
 </html>

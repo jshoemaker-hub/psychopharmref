@@ -17,7 +17,10 @@
             }
 
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
+            submitBtn.textContent = 'Sending…';
+            statusEl.className = 'ct-status';
+            statusEl.textContent = 'Sending…';
+            statusEl.style.display = 'block';
 
             var data = new FormData(form);
 

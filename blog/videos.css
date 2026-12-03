@@ -52,6 +52,27 @@ a.rv-ext:focus-visible .rv-name {
   color: var(--accent, #4a7c35);
 }
 
+.rv-player { display: block; }
+.rv-open {
+  display: block;
+  padding: 8px 12px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent, #4a7c35);
+  text-decoration: none;
+}
+.rv-open:hover,
+.rv-open:focus-visible { text-decoration: underline; }
+.rv-fallback {
+  margin: 0;
+  padding: 16px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted, #6b6050);
+  background: var(--bg2, #ece6db);
+}
+
 .rv-facade,
 .rv-frame {
   position: relative;
