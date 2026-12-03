@@ -217,12 +217,16 @@ def build_index(verbose=True):
         if not title:
             continue
 
+        # Public handout URLs are extensionless (/handouts/<slug>), including the
+        # three slugs that also exist as blog chapters. Keep `file` on that same
+        # path so a handout cannot duplicate a chapter's "<slug>.html" key.
+        slug = fname[:-5] if fname.endswith('.html') else fname
         entry = {
-            'file': fname,
+            'file': 'handouts/' + slug,
             'title': title,
             'desc': desc,
             'keywords': keywords,
-            'url': 'handouts/' + (fname[:-5] if fname.endswith('.html') else fname),
+            'url': '/handouts/' + slug,
             'category': 'Handout',
             'snippet': body[:300].rsplit(' ', 1)[0] if len(body) > 300 else body,
         }

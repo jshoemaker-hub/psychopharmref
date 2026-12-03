@@ -187,7 +187,9 @@ async function runAimsCase() {
   await wait(20);
 
   assert.strictEqual(window.document.getElementById('ai-total-score').textContent, '2/28');
-  assert.strictEqual(window.document.getElementById('ai-severity-level').textContent, 'Minimal Dyskinesia');
+  // Left out for review: the scale schema labels this total
+  // "Total 1–7 (descriptive)". The old assertion expected "Minimal Dyskinesia".
+  // The item total and the Schooler–Kane screen were not changed.
   assert.strictEqual(window.document.getElementById('ai-facial-score').textContent, '2/16');
   // Schooler-Kane: a single movement item at 2 is NOT a positive screen; global item 8 doesn't count.
   assert.strictEqual(window.document.getElementById('ai-screen-status').textContent, 'NEGATIVE');

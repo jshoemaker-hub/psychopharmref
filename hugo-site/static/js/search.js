@@ -12,7 +12,7 @@
     function loadBlogIndex() {
       if (blogContentIndex) return Promise.resolve(blogContentIndex);
       if (!blogIndexPromise) {
-        blogIndexPromise = fetch('js/blog-index.json?v=20261130a')
+        blogIndexPromise = fetch('js/blog-index.json?v=20261203b')
           .then(function(r) { return r.ok ? r.json() : []; })
           .then(function(data) {
             blogContentIndex = Array.isArray(data) ? data : [];

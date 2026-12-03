@@ -318,13 +318,47 @@ function checkBlogIndex() {
     errors.push('js/blog-index.json contains 0 entries');
   }
 
-  const indexFiles = entries.map(entry => entry && entry.file).filter(Boolean).sort();
-  const duplicateFiles = indexFiles.filter((file, idx) => idx > 0 && file === indexFiles[idx - 1]);
-  if (duplicateFiles.length) {
-    errors.push(`js/blog-index.json has duplicate file entries: ${[...new Set(duplicateFiles)].join(', ')}`);
+  const blogEntries = [];
+  const handoutEntries = [];
+  for (const entry of entries) {
+    if (!entry || typeof entry.file !== 'string') continue;
+    const url = String(entry.url || '');
+    if (entry.category === 'Handout' || url.startsWith('/handouts/')) handoutEntries.push(entry);
+    else blogEntries.push(entry);
   }
 
-  compareFileLists('js/blog-index.json', legacyFiles, [...new Set(indexFiles)].sort());
+  const blogFiles = blogEntries.map(entry => entry.file).filter(Boolean).sort();
+  const duplicateBlogFiles = blogFiles.filter((file, idx) => idx > 0 && file === blogFiles[idx - 1]);
+  if (duplicateBlogFiles.length) {
+    errors.push(`js/blog-index.json has duplicate file entries: ${[...new Set(duplicateBlogFiles)].join(', ')}`);
+  }
+
+  compareFileLists('js/blog-index.json', legacyFiles, [...new Set(blogFiles)].sort());
+
+  const handoutSlugs = new Set(
+    walk('hugo-site/static/handouts', file => file.endsWith('.html'))
+      .map(file => path.basename(file, '.html'))
+  );
+  const seenHandouts = new Set();
+  for (const entry of handoutEntries) {
+    const url = String(entry.url || '');
+    const match = url.match(/^\/handouts\/([a-z0-9-]+)$/);
+    if (!match) {
+      errors.push(`Handout index entry "${entry.file}" must use an extensionless /handouts/<slug> URL (got ${url || 'none'})`);
+      continue;
+    }
+    const slug = match[1];
+    if (entry.file !== `handouts/${slug}`) {
+      errors.push(`Handout index file "${entry.file}" should be handouts/${slug} to match ${url}`);
+    }
+    if (!handoutSlugs.has(slug)) {
+      errors.push(`Handout index URL ${url} has no hugo-site/static/handouts/${slug}.html`);
+    }
+    if (seenHandouts.has(slug)) {
+      errors.push(`js/blog-index.json has a duplicate handout entry: ${url}`);
+    }
+    seenHandouts.add(slug);
+  }
 
   for (const htmlRel of ['index.html', 'hugo-site/static/index.html']) {
     const html = read(htmlRel);
