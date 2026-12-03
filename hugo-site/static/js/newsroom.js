@@ -34,7 +34,13 @@
   fetch('/news/index.json')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
-    .catch(function () { root.hidden = true; });
+    .catch(function () {
+      root.hidden = false;
+      root.classList.remove('nw-front-loading');
+      root.removeAttribute('aria-busy');
+      root.removeAttribute('aria-labelledby');
+      root.innerHTML = '<p class="nw-front-error">Couldn\'t load today\'s stories. <a href="/news/">Browse the newsroom</a>.</p>';
+    });
 
   function render(feed) {
     var desks = {};

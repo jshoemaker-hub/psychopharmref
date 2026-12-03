@@ -46,28 +46,37 @@ document.querySelectorAll('.nav-parent-btn').forEach(btn => {
   if (!input || !results) return;
 
   var searchIndex = null;
+  var indexPromise = null;
   var timer = null;
 
-  input.addEventListener('focus', function() {
-    if (searchIndex) return;
-    fetch('/index.json')
-      .then(function(r) { return r.json(); })
-      .then(function(data) { searchIndex = data; })
-      .catch(function() {
-        searchIndex = [];
-        document.querySelectorAll('#sidebar .nav-sub-link[href*="/blog/"]').forEach(function(a) {
-          var cat = '';
-          var prev = a.closest('li');
-          while (prev && prev.previousElementSibling) {
-            prev = prev.previousElementSibling;
-            if (prev.classList && prev.classList.contains('nav-sub-divider')) { cat = prev.textContent.trim(); break; }
-          }
-          searchIndex.push({ title: a.textContent.trim(), url: a.getAttribute('href'), category: cat, description: '', content: '' });
+  function loadSearchIndex() {
+    if (searchIndex) return Promise.resolve(searchIndex);
+    if (!indexPromise) {
+      indexPromise = fetch('/index.json')
+        .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(data) { searchIndex = data; return searchIndex; })
+        .catch(function() {
+          searchIndex = [];
+          document.querySelectorAll('#sidebar .nav-sub-link[href*="/blog/"]').forEach(function(a) {
+            var cat = '';
+            var prev = a.closest('li');
+            while (prev && prev.previousElementSibling) {
+              prev = prev.previousElementSibling;
+              if (prev.classList && prev.classList.contains('nav-sub-divider')) { cat = prev.textContent.trim(); break; }
+            }
+            searchIndex.push({ title: a.textContent.trim(), url: a.getAttribute('href'), category: cat, description: '', content: '' });
+          });
+          return searchIndex;
         });
-      });
-  });
+    }
+    return indexPromise;
+  }
 
-  input.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(doSearch, 120); });
+  input.addEventListener('input', function() {
+    clearTimeout(timer);
+    var pending = loadSearchIndex();
+    timer = setTimeout(function() { pending.then(doSearch); }, 120);
+  });
   document.addEventListener('click', function(e) { if (!e.target.closest('.us-wrap')) results.classList.remove('open'); });
   input.addEventListener('keydown', function(e) {
     var items = results.querySelectorAll('.us-item');
@@ -86,7 +95,7 @@ document.querySelectorAll('.nav-parent-btn').forEach(btn => {
       return terms.every(function(t) { return hay.indexOf(t) >= 0; });
     }).slice(0, 10);
 
-    if (!matches.length) { results.innerHTML = '<div class="us-empty">No results for "' + q + '"</div>'; results.classList.add('open'); return; }
+    if (!matches.length) { results.innerHTML = '<div class="us-empty">No matches for "' + q + '"</div>'; results.classList.add('open'); return; }
     results.innerHTML = '<div class="us-group-label">Blog Articles</div>' + matches.map(function(item) {
       var title = hl(item.title, terms);
       var cat = item.category ? '<span class="us-item-sub">' + item.category + '</span>' : '';

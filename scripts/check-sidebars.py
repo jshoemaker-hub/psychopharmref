@@ -18,7 +18,7 @@ item filed under a different group in one file is not falsely flagged.
 Usage:
     python3 scripts/check-sidebars.py           # report drift; exit 1 if any
     python3 scripts/check-sidebars.py --quiet    # only print if drift is found
-Exit code 0 = every sidebar reaches the same tools + chapters, 1 = drift.
+Exit code 0 = every sidebar reaches the same tools + chapters, 1 = drift or a sidebar that parses to zero links.
 """
 import re, sys, html, os
 
@@ -75,19 +75,26 @@ def clean_label(inner):
 
 
 def parse(path):
-    """Return { canonical_key: label } for one sidebar file."""
+    """Return ({ canonical_key: label }, raw link count) for one sidebar file."""
     text = open(path, encoding="utf-8").read()
     out = {}
+    raw = 0
     for a in ANCHOR_RE.finditer(text):
+        raw += 1
         key = canonical_key(a.group(1))
         if key and key not in IGNORE:
             out.setdefault(key, clean_label(a.group(2)))
-    return out
+    return out, raw
 
 
 def main():
     quiet = "--quiet" in sys.argv
-    parsed = {name: parse(path) for name, path in FILES.items()}
+    parsed = {}
+    raw_counts = {}
+    for name, path in FILES.items():
+        entries, raw = parse(path)
+        parsed[name] = entries
+        raw_counts[name] = raw
 
     universe = {}
     for entries in parsed.values():
@@ -117,11 +124,17 @@ def main():
             print(f"        missing from: {', '.join(missing)}")
         print()
 
+    empty = [name for name, n in raw_counts.items() if n == 0]
+    for name in empty:
+        print(f"✗ {name} parsed to zero links")
+
     if problems:
         emit("Tool / section links", tool_probs)
         emit("Chapter links", chap_probs)
         print("RESULT: drift detected — add the entries above to the sidebars that lack them.")
         print("        blog/sidebar.html and hugo-site/layouts/partials/sidebar.html are the two shared copies.")
+
+    if empty or problems:
         sys.exit(1)
 
     if not quiet:

@@ -295,6 +295,9 @@ function checkBlogIndex() {
   const legacyFiles = listBlogArticleFiles('blog');
   const hugoFiles = listBlogArticleFiles('hugo-site/content/blog');
   const expectedCount = legacyFiles.length;
+  if (expectedCount === 0) {
+    errors.push('blog/ contains 0 articles');
+  }
 
   compareFileLists('Hugo blog content', legacyFiles, hugoFiles);
 
@@ -309,6 +312,10 @@ function checkBlogIndex() {
   if (!Array.isArray(entries)) {
     errors.push('js/blog-index.json must be a JSON array');
     return;
+  }
+
+  if (entries.length === 0) {
+    errors.push('js/blog-index.json contains 0 entries');
   }
 
   const indexFiles = entries.map(entry => entry && entry.file).filter(Boolean).sort();
