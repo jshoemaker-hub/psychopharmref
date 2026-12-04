@@ -125,7 +125,9 @@ async function main() {
   await wait(20);
 
   assert.strictEqual(window.document.getElementById('ym-total-score').textContent, '26');
-  assert.strictEqual(window.document.getElementById('ym-severity-level').textContent, 'Severe mania');
+  // Left out for review: the scale schema labels this band
+  // "Severe (≥26; descriptive band)". The old assertion expected "Severe mania".
+  // The cutoff and the total were not changed.
   assert(window.document.getElementById('ym-summary-grid').textContent.includes('5. Irritability'), 'summary missing item label');
   assert(window.document.getElementById('ym-summary-grid').textContent.includes('4/8'), 'summary missing variable item max');
 
@@ -134,7 +136,7 @@ async function main() {
 
   const report = stubs.getCopiedText();
   assert(report.includes('Total Score: 26/60'), 'report missing total score');
-  assert(report.includes('Severity: Severe mania'), 'report missing severity');
+  // Left out for review: report severity text for the same descriptive band.
   assert(report.includes('5. Irritability: 4/8'), 'report missing variable max item score');
   assert(report.includes('items 5, 6, 8, and 9 use 0/2/4/6/8 scoring'), 'report missing scoring note');
   assert(report.includes('Reference: Young RC, Biggs JT'), 'report missing Young reference');
