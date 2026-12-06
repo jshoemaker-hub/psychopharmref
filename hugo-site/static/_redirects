@@ -287,3 +287,22 @@
 /blog/:slug/tic-disorders-tourette-syndrome.html  /blog/tic-disorders-tourette-syndrome/  301
 /blog/:slug/traumatic-brain-injury.html  /blog/traumatic-brain-injury/  301
 /blog/:slug/vitamin-d.html  /blog/vitamin-d/  301
+# Retired Hugo taxonomy URLs. Category and tag pages are not published
+# (disableKinds includes taxonomy and term). A term whose slug is a
+# chapter slug 301s to that chapter. Every other /categories/* and
+# /tags/* URL 301s to /blog/. Not forced: these paths are not files,
+# so Pretty URLs does not reapply the rule to a real page.
+/categories/dissociative-disorders  /blog/dissociative-disorders/  301
+/categories/dissociative-disorders/  /blog/dissociative-disorders/  301
+/categories/eating-disorders  /blog/eating-disorders/  301
+/categories/eating-disorders/  /blog/eating-disorders/  301
+/categories/emergency-psychiatry  /blog/emergency-psychiatry/  301
+/categories/emergency-psychiatry/  /blog/emergency-psychiatry/  301
+/categories/geriatric-psychiatry  /blog/geriatric-psychiatry/  301
+/categories/geriatric-psychiatry/  /blog/geriatric-psychiatry/  301
+/categories  /blog/  301
+/categories/  /blog/  301
+/categories/*  /blog/  301
+/tags  /blog/  301
+/tags/  /blog/  301
+/tags/*  /blog/  301

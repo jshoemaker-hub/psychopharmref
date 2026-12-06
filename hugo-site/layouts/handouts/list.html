@@ -1,0 +1,42 @@
+{{ define "head" }}
+<style>
+.ho-index { max-width: 900px; margin: 40px auto; padding: 0 20px 40px; }
+.ho-index h1 { font-size: 28px; margin: 0 0 8px; }
+.ho-index .ho-lead { font-size: 15px; color: var(--text-muted, #6b6050); margin: 0 0 8px; }
+.ho-index .ho-note { font-size: 14px; margin: 0 0 24px; }
+.ho-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0 0 28px; }
+.ho-card { display: block; padding: 14px 16px; background: var(--bg2, #ece6db); border: 1px solid var(--border, #cfc8ba); border-radius: 6px; text-decoration: none; color: var(--text, #231e14); }
+.ho-card:hover { border-color: var(--accent, #4a7c35); }
+.ho-card h2 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.ho-card p { font-size: 13px; line-height: 1.4; color: var(--text-muted, #6b6050); margin: 0; }
+</style>
+{{ end }}
+
+{{ define "main" }}
+<div class="ho-index">
+  <h1>Handouts</h1>
+  <p class="ho-lead">Plain-language handouts for patients and caregivers. Each opens on its own page with a print or PDF button.</p>
+  <p class="ho-note"><a href="{{ "/" | relURL }}#handouts">Open the filtered handout list on the home page</a></p>
+
+  <div class="ho-grid">
+    {{- $items := slice -}}
+    {{- range os.ReadDir "static/handouts" -}}
+      {{- if and (strings.HasSuffix .Name ".html") (ne .Name "index.html") -}}
+        {{- $raw := os.ReadFile (printf "static/handouts/%s" .Name) -}}
+        {{- $title := replaceRE `(?s).*?<h1>(.*?)</h1>.*` "$1" $raw | htmlUnescape -}}
+        {{- $desc := replaceRE `(?s).*?<meta name="description" content="([^"]*)".*` "$1" $raw | htmlUnescape -}}
+        {{- if or (in $title "<") (eq $title $raw) }}{{ $title = strings.TrimSuffix ".html" .Name }}{{ end -}}
+        {{- if or (in $desc "<") (eq $desc $raw) }}{{ $desc = "" }}{{ end -}}
+        {{- $items = $items | append (dict "title" $title "desc" $desc "slug" (strings.TrimSuffix ".html" .Name)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range sort $items "title" -}}
+    <a class="ho-card" href="{{ printf "/handouts/%s" .slug }}">
+      <h2>{{ .title }}</h2>
+      {{- with .desc }}<p>{{ . }}</p>{{ end }}
+    </a>
+    {{- end -}}
+  </div>
+  {{ partial "trust-links.html" . }}
+</div>
+{{ end }}

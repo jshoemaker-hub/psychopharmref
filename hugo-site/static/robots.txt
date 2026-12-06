@@ -3,4 +3,5 @@ Allow: /
 # Slide PDFs, page images, and manifests stay on disk but are not for indexing.
 Disallow: /blog/slides/
 
+# LLM summary: https://psychopharmref.com/llms.txt
 Sitemap: https://psychopharmref.com/sitemap.xml

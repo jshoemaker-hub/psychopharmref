@@ -54,6 +54,12 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# LLM summary. .txt is already plain text; pin the charset.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 # Canonical-host cleanup.
 # Extensionless, no trailing slash: /handouts/<name>, /privacy,
 # /legal-disclaimer, /editorial-policy.
@@ -1444,6 +1450,89 @@
   from = "/blog/:slug/vitamin-d.html"
   to = "/blog/vitamin-d/"
   status = 301
+
+# Retired Hugo taxonomy URLs. Category and tag pages are not published
+# (disableKinds includes taxonomy and term). A term whose slug is a
+# chapter slug 301s to that chapter. Every other /categories/* and
+# /tags/* URL 301s to /blog/. Not forced: these paths are not files,
+# so Pretty URLs does not reapply the rule to a real page.
+[[redirects]]
+  from = "/categories/dissociative-disorders"
+  to = "/blog/dissociative-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/dissociative-disorders/"
+  to = "/blog/dissociative-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/eating-disorders"
+  to = "/blog/eating-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/eating-disorders/"
+  to = "/blog/eating-disorders/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/emergency-psychiatry"
+  to = "/blog/emergency-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/emergency-psychiatry/"
+  to = "/blog/emergency-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/geriatric-psychiatry"
+  to = "/blog/geriatric-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/geriatric-psychiatry/"
+  to = "/blog/geriatric-psychiatry/"
+  status = 301
+
+[[redirects]]
+  from = "/categories"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/*"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/tags"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/*"
+  to = "/blog/"
+  status = 301
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/handouts"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/handouts/"
 
 [[edge_functions]]
   function = "canonical-static"

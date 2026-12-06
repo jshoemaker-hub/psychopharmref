@@ -59,6 +59,19 @@ const LEGAL = ["privacy", "legal-disclaimer", "editorial-policy"];
 export function canonicalPath(pathname) {
   if (!pathname || pathname === "/") return null;
 
+  // Directory index. Named handouts stay extensionless with no trailing slash.
+  // Redirect only when the browser path differs, so /handouts/ is not sent to itself.
+  if (
+    pathname === "/handouts" ||
+    pathname === "/handouts/" ||
+    pathname === "/handouts/index" ||
+    pathname === "/handouts/index/" ||
+    pathname === "/handouts/index.html" ||
+    pathname === "/handouts/index.html/"
+  ) {
+    return "/handouts/";
+  }
+
   for (let i = 0; i < LEGAL.length; i++) {
     const page = LEGAL[i];
     if (
@@ -93,6 +106,8 @@ export default async (request, context) => {
 export const config = {
   onError: "bypass",
   path: [
+    "/handouts",
+    "/handouts/",
     "/handouts/*",
     "/privacy",
     "/privacy/",

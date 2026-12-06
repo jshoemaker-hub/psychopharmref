@@ -1,0 +1,46 @@
+# PsychoPharmRef
+
+> PsychoPharmRef is a free psychopharmacology reference for clinicians and trainees. It publishes clinical chapters, a psychiatric drug database (dosing, interactions, and receptor data), browser-based rating-scale tools, patient handouts, and a psychiatry question bank.
+
+## Tools
+
+- [Clinical tools](https://psychopharmref.com/tools/): Index of the interactive tools, including medication references, rating scales, and planners.
+- [PANSS Calculator](https://psychopharmref.com/tools/panss-calculator/): Scores the PANSS-6 or the 30-item PANSS, with subscales, and copies a plain-text report.
+- [Medication Taper and Cross-Taper Schedule Planner](https://psychopharmref.com/tools/taper-start-planner/): Builds a dated taper, titration, or two-drug cross-taper from a starting dose, target dose, step size, and interval.
+- [Psychiatry Question Bank](https://psychopharmref.com/tools/psychiatry-question-bank/): 1,494 USMLE-style psychiatry multiple-choice questions in 32 categories, served in sets of 15, each with an explanation and a source chapter.
+- [QTc Calculator and Tisdale QT Risk Score](https://psychopharmref.com/tools/qt-risk-calculator/): Calculates QTc with Bazett and Fridericia and scores Tisdale QT prolongation risk.
+- [Suicide Risk Assessment](https://psychopharmref.com/tools/suicide-risk-assessment/): C-SSRS screen and full scale, plus an AFSP risk and warning-sign checklist.
+
+## Clinical chapters
+
+- [Chapters](https://psychopharmref.com/blog/): Index of the clinical chapters.
+- [Major Depressive Disorder and Dysthymia](https://psychopharmref.com/blog/major-depressive-disorder/): Chapter on major depressive disorder and persistent depressive disorder: diagnosis, course, and treatment.
+- [Bipolar Disorder](https://psychopharmref.com/blog/bipolar-disorder/): Chapter on bipolar disorder: episode types, diagnosis, and treatment.
+- [Schizophrenia](https://psychopharmref.com/blog/schizophrenia/): Chapter on schizophrenia: diagnosis, course, and treatment.
+- [Panic Attacks and GAD](https://psychopharmref.com/blog/panic-attacks-gad/): Chapter on panic attacks and generalized anxiety disorder: diagnosis and medication and therapy options.
+- [PTSD and Complex PTSD](https://psychopharmref.com/blog/ptsd-cptsd/): Chapter on PTSD and complex PTSD: diagnostic criteria and treatment.
+- [Alcohol Use Disorder](https://psychopharmref.com/blog/alcohol-use-disorder/): Chapter on alcohol use disorder: diagnosis, withdrawal risk, and medications used in treatment.
+- [Emergency Psychiatry](https://psychopharmref.com/blog/emergency-psychiatry/): Chapter on psychiatric emergencies, including agitation, suicide risk, psychosis, withdrawal, and involuntary holds.
+
+## Drug references
+
+- [Psychiatric Drug Database](https://psychopharmref.com/tools/drug-database/): Searchable table of psychiatric medications with half-life, renal and hepatic adjustment, and risk fields.
+- [Medication Comparison](https://psychopharmref.com/tools/medication-comparison/): Side-by-side comparison of 2 to 6 psychiatric drugs, including receptor binding and CYP450 interactions.
+- [CYP450 Interactions](https://psychopharmref.com/tools/p450-interactions/): Lists psychiatric drugs as substrates, inhibitors, or inducers of CYP1A2, 2B6, 2C9, 2C19, 2D6, and 3A4.
+- [Receptor Binding Profiles](https://psychopharmref.com/tools/receptor-binding/): Receptor Ki values for psychiatric drugs, including a side-by-side comparison of two drugs.
+- [Antidepressant Medications](https://psychopharmref.com/blog/antidepressant-review/): Chapter on antidepressant classes: mechanisms, choice of agent, and adverse effects.
+- [Antipsychotic Medications](https://psychopharmref.com/blog/antipsychotic-review/): Chapter on antipsychotic medications across generations: receptor effects and tolerability.
+- [Mood Stabilizer Medications](https://psychopharmref.com/blog/mood-stabilizer-medications/): Chapter on mood stabilizer medications, including lithium and anticonvulsants, with monitoring and toxicity.
+
+## Handouts
+
+- [Handouts](https://psychopharmref.com/handouts/): Index of the patient handouts. Each handout is its own page with a print or PDF button.
+- [SSRIs](https://psychopharmref.com/handouts/ssris): Patient handout on SSRI antidepressants: how to take them, the boxed warning, and side effects.
+- [Lithium](https://psychopharmref.com/handouts/lithium): Patient handout on lithium: salt and fluids, the boxed warning, side effects, and blood level, kidney, and thyroid monitoring.
+- [My Safety Plan](https://psychopharmref.com/handouts/safety-plan): Fill-in safety plan: warning signs, coping steps, people and places for support, and crisis contacts.
+
+## About
+
+- [Editorial policy](https://psychopharmref.com/editorial-policy): Who writes the site, how chapter and news dates are set, and how to send a correction.
+- [Privacy policy](https://psychopharmref.com/privacy): What the site collects, which services process it, and how to opt out or ask for deletion.
+- [Legal disclaimer](https://psychopharmref.com/legal-disclaimer): Legal disclaimer for this reference.
