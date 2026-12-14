@@ -287,6 +287,30 @@
 /blog/:slug/tic-disorders-tourette-syndrome.html  /blog/tic-disorders-tourette-syndrome/  301
 /blog/:slug/traumatic-brain-injury.html  /blog/traumatic-brain-injury/  301
 /blog/:slug/vitamin-d.html  /blog/vitamin-d/  301
+/blog/:slug/hawaii-psychiatric-law-and-practice.html  /blog/hawaii-psychiatric-law-and-practice/  301
+# Retired URLs that were linked and never published as their own pages.
+# Not forced: these paths are not files.
+/blog/blog/neurobiological-basis-of-psychiatric-illness.html  /blog/neuroscience-foundations/  301
+/blog/neurobiological-basis-of-psychiatric-illness.html  /blog/neuroscience-foundations/  301
+/blog/neurobiological-basis-of-psychiatric-illness  /blog/neuroscience-foundations/  301
+/blog/neurobiological-basis-of-psychiatric-illness/  /blog/neuroscience-foundations/  301
+/blog/blog/medical-psychiatry-interface.html  /blog/psychosomatic-conditions/  301
+/blog/medical-psychiatry-interface.html  /blog/psychosomatic-conditions/  301
+/blog/medical-psychiatry-interface  /blog/psychosomatic-conditions/  301
+/blog/medical-psychiatry-interface/  /blog/psychosomatic-conditions/  301
+/blog/blog/trauma-neurobiology.html  /blog/ptsd-cptsd/  301
+/blog/trauma-neurobiology.html  /blog/ptsd-cptsd/  301
+/blog/trauma-neurobiology  /blog/ptsd-cptsd/  301
+/blog/trauma-neurobiology/  /blog/ptsd-cptsd/  301
+/blog/pharmacokinetics/drug-interactions.html  /tools/p450-interactions/  301
+/blog/drug-interactions.html  /tools/p450-interactions/  301
+/blog/drug-interactions  /tools/p450-interactions/  301
+/blog/drug-interactions/  /tools/p450-interactions/  301
+/blog/ptsd-cptsp.html  /blog/ptsd-cptsd/  301
+/blog/ptsd-cptsp  /blog/ptsd-cptsd/  301
+/blog/ptsd-cptsp/  /blog/ptsd-cptsd/  301
+/blog/page/2  /blog/  301
+/blog/page/2/  /blog/  301
 # Retired Hugo taxonomy URLs. Category and tag pages are not published
 # (disableKinds includes taxonomy and term). A term whose slug is a
 # chapter slug 301s to that chapter. Every other /categories/* and
