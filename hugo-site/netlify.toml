@@ -1459,6 +1459,118 @@
   to = "/blog/vitamin-d/"
   status = 301
 
+[[redirects]]
+  from = "/blog/:slug/hawaii-psychiatric-law-and-practice.html"
+  to = "/blog/hawaii-psychiatric-law-and-practice/"
+  status = 301
+
+# Retired URLs that were linked and never published as their own pages.
+# Not forced: these paths are not files.
+[[redirects]]
+  from = "/blog/blog/neurobiological-basis-of-psychiatric-illness.html"
+  to = "/blog/neuroscience-foundations/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/neurobiological-basis-of-psychiatric-illness.html"
+  to = "/blog/neuroscience-foundations/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/neurobiological-basis-of-psychiatric-illness"
+  to = "/blog/neuroscience-foundations/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/neurobiological-basis-of-psychiatric-illness/"
+  to = "/blog/neuroscience-foundations/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/blog/medical-psychiatry-interface.html"
+  to = "/blog/psychosomatic-conditions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/medical-psychiatry-interface.html"
+  to = "/blog/psychosomatic-conditions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/medical-psychiatry-interface"
+  to = "/blog/psychosomatic-conditions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/medical-psychiatry-interface/"
+  to = "/blog/psychosomatic-conditions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/blog/trauma-neurobiology.html"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/trauma-neurobiology.html"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/trauma-neurobiology"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/trauma-neurobiology/"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/pharmacokinetics/drug-interactions.html"
+  to = "/tools/p450-interactions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/drug-interactions.html"
+  to = "/tools/p450-interactions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/drug-interactions"
+  to = "/tools/p450-interactions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/drug-interactions/"
+  to = "/tools/p450-interactions/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/ptsd-cptsp.html"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/ptsd-cptsp"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/ptsd-cptsp/"
+  to = "/blog/ptsd-cptsd/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/page/2"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/page/2/"
+  to = "/blog/"
+  status = 301
+
 # Retired Hugo taxonomy URLs. Category and tag pages are not published
 # (disableKinds includes taxonomy and term). A term whose slug is a
 # chapter slug 301s to that chapter. Every other /categories/* and
