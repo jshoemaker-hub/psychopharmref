@@ -1,6 +1,6 @@
 # Canonical-host cleanup.
 # Extensionless, no trailing slash: /handouts/<name>, /privacy,
-# /legal-disclaimer, /editorial-policy.
+# /legal-disclaimer, /editorial-policy, /about, /contact.
 # Do not 301 those paths from their own .html file or from a trailing-slash
 # twin in this file. Pretty URLs serves /x from x.html internally, and a
 # forced rule on x.html is reapplied to that rewrite. A forced /x/ -> /x rule

@@ -1,0 +1,24 @@
+# ads.txt for psychopharmref.com
+# IAB ads.txt 1.1 allows comment-only files. Lines that start with # are ignored.
+# This placeholder authorizes no advertising sellers.
+#
+# Status (December 2026): no ads are live on this site.
+# Target: Mediavine Journey onboarding in February 2027.
+#
+# When Journey onboarding starts, do one of the following. Do not invent seller IDs.
+#
+# Option A — paste Journey's ads.txt lines
+#   Replace this file with the exact records Journey supplies, for example:
+#   example.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#   Keep the file at hugo-site/static/ads.txt so Hugo copies it to /ads.txt.
+#
+# Option B — use Journey's hosted ads.txt redirect
+#   If Journey asks the site to redirect /ads.txt to their hosted file:
+#   1. Delete hugo-site/static/ads.txt so a static file does not win over the redirect.
+#   2. Add the redirect Journey provides to hugo-site/static/_redirects and both
+#      netlify.toml files, for example:
+#      /ads.txt  https://adstxt.example-journey-host/sites/SITE_ID/ads.txt  301
+#   3. Confirm https://psychopharmref.com/ads.txt returns Journey's records.
+#
+# Do not add other programmatic ads.txt entries. Journey requires exclusivity.
+# After ads go live, update the privacy policy with Journey's required notice.

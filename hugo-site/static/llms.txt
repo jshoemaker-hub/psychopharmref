@@ -41,6 +41,8 @@
 
 ## About
 
+- [About](https://psychopharmref.com/about): Who runs PsychoPharmRef and what the reference includes.
+- [Contact](https://psychopharmref.com/contact): Contact form for questions, feedback, and corrections.
 - [Editorial policy](https://psychopharmref.com/editorial-policy): Who writes the site, how chapter and news dates are set, and how to send a correction.
 - [Privacy policy](https://psychopharmref.com/privacy): What the site collects, which services process it, and how to opt out or ask for deletion.
 - [Legal disclaimer](https://psychopharmref.com/legal-disclaimer): Legal disclaimer for this reference.

@@ -60,9 +60,17 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
 
+# ads.txt placeholder until Mediavine Journey onboarding (February 2027).
+# Comment-only file; no seller records yet. Do not cache it as HTML.
+[[headers]]
+  for = "/ads.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Canonical-host cleanup.
 # Extensionless, no trailing slash: /handouts/<name>, /privacy,
-# /legal-disclaimer, /editorial-policy.
+# /legal-disclaimer, /editorial-policy, /about, /contact.
 # Do not 301 those paths from their own .html file or from a trailing-slash
 # twin in this file. Pretty URLs serves /x from x.html internally, and a
 # forced rule on x.html is reapplied to that rewrite. A forced /x/ -> /x rule
@@ -1709,3 +1717,43 @@
 [[edge_functions]]
   function = "canonical-static"
   path = "/editorial-policy/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/about"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/about/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/about.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/about.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/about/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/contact"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/contact/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/contact.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/contact.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/contact/index.html"

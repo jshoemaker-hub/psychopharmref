@@ -502,6 +502,17 @@ function loadToolFragment(sec) {
   return holder._loading;
 }
 
+// Show the shared newsletter CTA below interactive SPA tools. Keep it off the
+// home hub (which already has its own signup), contact, and chapter stubs.
+function updateSpaToolNewsletter(id) {
+  var cta = document.getElementById('spa-tool-nl-cta');
+  if (!cta) return;
+  var group = SECTION_GROUP[id];
+  var show = group === 'psychopharm' || group === 'tools' || group === 'glossary' ||
+    group === 'insights' || group === 'forms' || group === 'qbank' || group === 'handouts';
+  cta.hidden = !show;
+}
+
 function switchSection(id, skipGroupExpand) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -659,6 +670,8 @@ function switchSection(id, skipGroupExpand) {
     }, function() {});
     sec.dataset.lazyLoaded = 'true';
   }
+
+  updateSpaToolNewsletter(id);
 
   document.dispatchEvent(new CustomEvent('pp:sectionchange', {
     detail: { id: id }
