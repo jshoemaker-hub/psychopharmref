@@ -46,7 +46,7 @@
   <meta name="apple-mobile-web-app-title" content="PsychoPharmRef">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261203a">
+  <link rel="stylesheet" href="css/styles.css?v=20261225a">
   <link rel="stylesheet" href="css/newsroom.css?v=20261203a">
   <link rel="stylesheet" href="css/mobile-app.css?v=20261112a">
   <!-- Start the front-page feed now; newsroom.js picks up this response -->
@@ -655,11 +655,12 @@
 
     <div class="sidebar-footer">
       <a href="#" class="sf-link" data-go="fda-search">References &amp; Methods</a>
+      <a href="/about" class="sf-link">About</a>
       <a href="/legal-disclaimer" class="sf-link" id="sf-disclaimer-link">Legal Disclaimer</a>
       <a href="/editorial-policy" class="sf-link">Editorial policy</a>
       <a href="/privacy" class="sf-link">Privacy Policy</a>
       <a href="https://psychopharmref.beehiiv.com/" class="sf-link" target="_blank" rel="noopener">Newsletter</a>
-      <a href="#" class="sf-link" data-go="contact">Contact</a>
+      <a href="/contact" class="sf-link">Contact</a>
       <a href="#" class="sf-link" id="sf-auth-link" data-go="question-bank">Sign In / Sign Up</a>
     </div>
   </nav>
@@ -4703,9 +4704,17 @@
 
   </main>
 
+  <!-- Newsletter signup for SPA tool sections. Shown below the active tool, never inside the form. -->
+  <div id="spa-tool-nl-cta" class="nl-blog-cta nl-tool-cta" hidden>
+    <h2 class="nl-cta-title">PsychoPharmRef Newsletter</h2>
+    <p>Stay current with AI-assisted reviews of new psychiatric research, FDA approvals, and guideline updates.</p>
+    <a href="https://subscribe-forms.beehiiv.com/5f2b3081-aa41-452c-95c8-69a5ae899cf8" target="_blank" rel="noopener" class="nl-subscribe-btn">Subscribe — it's free</a>
+    <p class="nl-archive-link"><a href="https://psychopharmref.beehiiv.com/" target="_blank" rel="noopener">Read past issues</a></p>
+  </div>
+
   <footer class="site-footer">
     <p><strong>PsychoPharmRef</strong> is a free educational reference by Jerad Shoemaker, MD, psychiatrist. It is not medical advice or a substitute for the product label.</p>
-    <p class="site-trust-links"><a href="/legal-disclaimer">Legal disclaimer</a> <a href="/editorial-policy">Editorial policy</a> <a href="/privacy">Privacy</a> <a href="#contact">Contact</a> <a href="https://psychopharmref.beehiiv.com/" target="_blank" rel="noopener">Newsletter</a></p>
+    <p class="site-trust-links"><a href="/privacy">Privacy</a> <a href="/about">About</a> <a href="/contact">Contact</a> <a href="/legal-disclaimer">Legal disclaimer</a> <a href="/editorial-policy">Editorial policy</a> <a href="https://psychopharmref.beehiiv.com/" target="_blank" rel="noopener">Newsletter</a></p>
   </footer>
 
   <!-- ── Drug Detail Modal ───────────────────────────────────────────────── -->
@@ -4749,7 +4758,7 @@
   <script defer src="js/bhi-references.js?v=20261002a"></script>
   <script defer src="js/tools/print-forms.js?v=20261024a"></script>
   <script defer src="js/actions.js?v=20261024a"></script>
-  <script defer src="js/app.js?v=20261203a"></script>
+  <script defer src="js/app.js?v=20261225a"></script>
   <script defer src="js/diagnoses-data.js?v=20261002b"></script>
   <script defer src="js/diagnoses-page.js?v=20261002a"></script>
   <script defer src="js/glossary-data.js?v=20261016a"></script>

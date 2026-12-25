@@ -5325,6 +5325,8 @@ details[open] > .qt-panel-title::before { transform: rotate(90deg); }
 .ba-cs-title { font-size: 15px; font-weight: 700; line-height: 1.6; margin: 0 0 8px; padding: 0; border: 0; }
 .ba-related .ba-related-title { font-size: 15px; font-weight: 700; line-height: 24px; margin: 0 0 12px; padding: 0; border: 0; color: var(--text, #231e14); letter-spacing: normal; text-transform: none; }
 .nl-blog-cta .nl-cta-title { font-size: 16px; font-weight: 700; line-height: 25.6px; margin: 0 0 6px; padding: 0; border: 0; color: #fff; letter-spacing: normal; text-transform: none; }
+.nl-blog-cta[hidden] { display: none !important; }
+.nl-tool-cta { max-width: 900px; margin: 28px auto 8px; }
 .filter-panel .filter-panel-title { font-size: 12.5px; font-weight: 700; line-height: 18.75px; margin: 0 0 8px; padding: 0; border: 0; color: var(--text-muted, #6b6050); letter-spacing: 0.8px; text-transform: uppercase; }
 .qt-thresholds-title { font-size: 15px; font-weight: 700; line-height: 1.4; padding: 0; border: 0; }
 
@@ -5335,3 +5337,25 @@ details[open] > .qt-panel-title::before { transform: rotate(90deg); }
 .site-trust-links a:hover{text-decoration:underline}
 .nl-archive-link{margin:8px 0 0;font-size:13px}
 .nl-archive-link a{color:var(--accent)}
+.nl-blog-cta .nl-archive-link a{color:#fff;text-decoration:underline}
+/* SPA footer and tool newsletter sit outside #content, so offset them past the fixed sidebar. */
+.site-footer,
+.nl-tool-cta{
+  margin-left:calc(var(--sidebar-w) + max(20px, (100% - var(--sidebar-w) - 900px) / 2));
+  margin-right:20px;
+  width:min(900px, calc(100% - var(--sidebar-w) - 40px));
+  max-width:none;
+  box-sizing:border-box;
+}
+@media (max-width: 768px) {
+  .site-footer,
+  .nl-tool-cta{
+    margin-left:16px;
+    margin-right:16px;
+    width:auto;
+  }
+  /* Keep wrapped footer links above the mobile tab bar. */
+  .site-footer{
+    padding-bottom:calc(var(--ma-tab, 60px) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}

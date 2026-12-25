@@ -21,6 +21,12 @@
   {{- end }}
   {{- end }}
   <url>
+    <loc>{{ "about" | absURL }}</loc>
+  </url>
+  <url>
+    <loc>{{ "contact" | absURL }}</loc>
+  </url>
+  <url>
     <loc>{{ "privacy" | absURL }}</loc>
   </url>
   <url>
