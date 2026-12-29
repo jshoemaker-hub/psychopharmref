@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="A medicine label with a heavy rectangular border, beside a small monitoring checklist.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d9c8"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#6b6050" opacity="0.14"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <g transform="translate(430 340)">
+    <rect x="-200" y="-190" width="400" height="380" rx="8" fill="#f4efe6" stroke="#231e14" stroke-width="14"/>
+    <rect x="-160" y="-140" width="320" height="70" fill="none" stroke="#8a3b2e" stroke-width="8"/>
+    <rect x="-150" y="-30" width="300" height="14" fill="#cfc8ba"/>
+    <rect x="-150" y="10" width="260" height="14" fill="#cfc8ba"/>
+    <rect x="-150" y="50" width="280" height="14" fill="#cfc8ba"/>
+    <rect x="-150" y="90" width="200" height="14" fill="#cfc8ba"/>
+  </g>
+  <g transform="translate(860 350)">
+    <rect x="-130" y="-160" width="260" height="320" rx="12" fill="#ece6db" stroke="#231e14" stroke-width="6"/>
+    <g fill="#4a7c35">
+      <rect x="-90" y="-100" width="28" height="28" rx="4"/>
+      <rect x="-90" y="-40" width="28" height="28" rx="4"/>
+      <rect x="-90" y="20" width="28" height="28" rx="4"/>
+    </g>
+    <rect x="-46" y="-94" width="140" height="14" fill="#6b6050"/>
+    <rect x="-46" y="-34" width="120" height="14" fill="#6b6050"/>
+    <rect x="-46" y="26" width="130" height="14" fill="#6b6050"/>
+  </g>
+</svg>

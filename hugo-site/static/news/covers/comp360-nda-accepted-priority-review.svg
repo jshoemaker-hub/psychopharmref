@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="A sealed application folder beside a calendar page marked July, with a small capsule and a clock suggesting a pending review.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d9c8"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#6b6050" opacity="0.14"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <g transform="translate(340 340)">
+    <rect x="-170" y="-150" width="340" height="300" rx="12" fill="#ece6db" stroke="#231e14" stroke-width="7"/>
+    <rect x="-170" y="-150" width="340" height="54" fill="#2f6f8f"/>
+    <rect x="-120" y="-50" width="240" height="16" rx="4" fill="#cfc8ba"/>
+    <rect x="-120" y="-10" width="200" height="16" rx="4" fill="#cfc8ba"/>
+    <rect x="-120" y="30" width="220" height="16" rx="4" fill="#cfc8ba"/>
+    <circle cx="90" cy="90" r="36" fill="#c9a24a" stroke="#231e14" stroke-width="5"/>
+  </g>
+  <g transform="translate(820 330)">
+    <rect x="-150" y="-160" width="300" height="320" rx="14" fill="#f4efe6" stroke="#231e14" stroke-width="7"/>
+    <rect x="-150" y="-160" width="300" height="70" fill="#8a3b2e"/>
+    <text x="0" y="-112" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#f4efe6">JUL</text>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="92" fill="#231e14">4</text>
+  </g>
+</svg>

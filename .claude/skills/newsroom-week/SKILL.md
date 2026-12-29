@@ -22,16 +22,20 @@ If a week is missed the front page backfills from the archive, so it never goes 
 Before writing, list `hugo-site/content/news/` so you don't repeat a topic, and check what is already scheduled.
 News desks (FDA, policy) must be researched with web search on the day of writing — never from memory.
 
-## Images: mix historic photos and illustrations
-Aim for roughly half photos. Every piece still gets an SVG cover (it is the fallback); a photo goes on top when one fits:
-- **Use a photo** for history and profile pieces (period portraits, hospitals, apparatus, original papers) and for
-  policy/FDA pieces where a public-domain building or event photo works (U.S. government photos are public domain).
+## Images: old photographs first
+Follow `docs/ART_STANDARD.md`. Prefer an old photograph whenever a suitable, freely licensed one exists
+(archival pictures of early psychiatry, pharmacology labs, apothecaries, scientists, hospitals, lab equipment,
+botanicals). Every piece still gets an SVG cover; it is the fallback when no suitable old photo exists.
+- **Use a photo** for history and profile pieces, and for FDA or policy pieces when a public-domain or openly
+  licensed historical image honestly fits. A current government building photo is acceptable when nothing older does.
 - **Keep the illustration** for mechanism explainers and for anything where no free image actually shows the subject.
-- Find the file on Wikimedia Commons (or another public-domain archive), add a row to `scripts/news-photos.tsv`
-  (slug, `commons:File:<name>` or `awm:<id>`, crop focus, alt text) and run
+- Source priority, licence checks, credit format, alt text, crop, and what to avoid are in the art standard.
+  Search Wikimedia Commons first (it hosts many Library of Congress, NLM, Wellcome, Smithsonian, and NARA files).
+- Add a row to `scripts/news-photos.tsv` (slug, `commons:File:<name>` or `awm:<id>`, crop focus, alt text) and run
   `python3 scripts/fetch-news-photo.py --manifest`. It checks the licence itself, refuses anything that is not
   public domain / CC0 / CC BY / CC BY-SA, and writes the credit into the front matter. Never add a photo by hand
-  without its credit and licence.
+  without its credit and licence. Do not hotlink. Do not use AI-generated “historical” photographs, identifiable
+  patients, or stigmatizing asylum pictures.
 
 ## After writing
 1. Validate each body with Python's html.parser (balanced tags).

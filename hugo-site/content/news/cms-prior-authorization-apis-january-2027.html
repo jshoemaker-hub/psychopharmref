@@ -1,0 +1,80 @@
+---
+title: "On January 1, some payers must open prior-authorization APIs. Drug authorizations are carved out"
+seoTitle: "CMS prior-authorization APIs start January 1, 2027"
+date: 2026-12-31
+desk: policy
+dek: "CMS's interoperability rule requires Medicare Advantage, Medicaid, CHIP and marketplace plans on the federal exchange to stand up prior-authorization APIs in 2027. The rule's authorization provisions exclude drugs."
+description: "CMS prior-authorization APIs start January 1, 2027 for some payers. Which plans are covered, and why drug authorizations are excluded."
+cover: "/news/covers/cms-prior-authorization-apis-january-2027.svg"
+coverAlt: "A clinic desk with a prior-authorization form, a computer link, and a calendar marked January 1."
+photo: "/news/photos/cms-prior-authorization-apis-january-2027.jpg"
+photoAlt: "President Lyndon B. Johnson signing the Medicare bill on July 30, 1965, with former president Harry S. Truman seated beside him."
+photoCredit: "White House Press Office / Wikimedia Commons"
+photoCreditUrl: "https://commons.wikimedia.org/wiki/File:Lyndon_Johnson_signing_Medicare_bill,_with_Harry_Truman,_July_30,_1965.jpg"
+photoLicense: "Public domain"
+readTime: "6 min read"
+keywords: ["CMS", "prior authorization", "interoperability", "FHIR", "Medicare Advantage", "Medicaid", "January 2027", "behavioral health"]
+related:
+  - title: "Healthcare Systems and Insurance"
+    url: "/blog/healthcare-systems-insurance/"
+  - title: "Healthcare Legislation"
+    url: "/blog/healthcare-legislation/"
+  - title: "Medication Access"
+    url: "/blog/medication-access/"
+  - title: "Electronic Health Records"
+    url: "/blog/electronic-health-records/"
+sources:
+  - title: "CMS Interoperability and Prior Authorization Final Rule CMS-0057-F fact sheet"
+    publisher: "Centers for Medicare & Medicaid Services"
+    url: "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+  - title: "Electronic prior authorization overview (page last modified November 10, 2026)"
+    publisher: "Centers for Medicare & Medicaid Services"
+    url: "https://www.cms.gov/priorities/electronic-prior-authorization/overview"
+draft: false
+---
+<div class="nw-takeaways">
+  <h2>Key points</h2>
+  <ul>
+    <li>Starting January 1, 2027, CMS says certain health plans it regulates must implement and maintain prior-authorization and related FHIR APIs. The CMS overview page, last modified November 10, 2026, still gives that date.</li>
+    <li>The prior-authorization provisions of the 2024 final rule exclude drugs. Authorization rules for psychiatric medications, including medications for opioid use disorder, are not rewritten by this deadline.</li>
+    <li>Decision clocks of 72 hours for expedited requests and seven calendar days for standard requests already applied in 2026 to most impacted payers. Traditional Medicare fee-for-service and employer-sponsored commercial plans are outside the impacted-payer list.</li>
+  </ul>
+</div>
+
+<p>Prior authorization is a weekly tax on psychiatric practice: intensive outpatient programs, some psychotherapy arrangements, TMS, and residential referrals often wait on a portal or a fax. On January 1, 2027, a federal rule tries to move part of that traffic onto standard electronic interfaces. The change is real, and it is narrower than the phrase "prior authorization reform" suggests.</p>
+
+<h2>Who has to comply</h2>
+<p>The CMS fact sheet for the Interoperability and Prior Authorization final rule, CMS-0057-F, names the impacted payers: Medicare Advantage organizations, state Medicaid and CHIP fee-for-service programs, Medicaid managed care plans, CHIP managed care entities, and qualified health plan issuers on the federally facilitated exchanges.</p>
+<p>Two gaps matter in psychiatry. Traditional Medicare is not on that list. Employer-sponsored commercial plans are not on it either. A clinic whose commercial volume sits with self-funded employer plans should not expect those plans to change because of this CMS date. State law may still set its own clocks.</p>
+
+<h2>What the January 2027 APIs are supposed to do</h2>
+<p>CMS says impacted payers must implement a Prior Authorization API that is populated with the list of covered items and services, can identify documentation required for approval, and supports a request and a response. The API must say whether the payer approved the request, and when the authorization ends; denied it, with a specific reason; or needs more information.</p>
+<p>The same compliance window covers related data APIs. The Patient Access API must add prior-authorization information, excluding drugs. A Provider Access API must share claims, encounter data, USCDI data, and specified prior-authorization information with in-network providers who have a treatment relationship, with a patient opt-out. A Payer-to-Payer API must share similar data when a patient changes plans, limited to dates of service within five years, and only after the patient opts in.</p>
+<p>CMS's November 2026 overview page tells providers to ask their EHR vendor whether the practice can submit requests through those APIs, and to begin electronic requests in 2027. A payer API that no EHR can reach will not change Monday morning.</p>
+
+<h2>What already started in 2026</h2>
+<p>The fact sheet separates the API deadline from earlier operational rules. Beginning in 2026, impacted payers other than marketplace issuers on the federal exchanges must send prior-authorization decisions within 72 hours for expedited requests and seven calendar days for standard requests. Also beginning in 2026, impacted payers must give a specific reason for a denial, whether the request arrived by portal, fax, email, mail, or phone. Those operational provisions, like the APIs, do not apply to prior authorization for drugs.</p>
+<p>Payers were also required to post prior-authorization metrics. The first set was due by March 31, 2026.</p>
+
+<table class="nw-table">
+  <thead>
+    <tr><th>Requirement</th><th>When CMS said it applies</th><th>Drugs included?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>72-hour and 7-day decision timeframes</td><td>2026, excluding federal marketplace issuers</td><td>No</td></tr>
+    <tr><td>Specific denial reason</td><td>2026</td><td>No</td></tr>
+    <tr><td>Prior Authorization, Provider Access, Payer-to-Payer, and updated Patient Access APIs</td><td>January 1, 2027</td><td>Prior-authorization data exclude drugs</td></tr>
+  </tbody>
+</table>
+
+<aside class="nw-callout">
+  <h3>Clinical angle</h3>
+  <p>For a psychiatry practice, the useful January question is about services, not the prescription pad. Ask each Medicare Advantage and Medicaid plan whether TMS, intensive outpatient care, and psychological testing can be requested through the new API, and whether your EHR can send that request. Keep the current portal and fax path until a live transaction works. Do not tell patients that medication prior authorization will disappear on January 1.</p>
+</aside>
+
+<h2>A separate track for drugs</h2>
+<p>CMS's overview page lists a 2026 proposed rule on interoperability standards and prior authorization for drugs. A proposal is not a compliance date. Until a final drug rule exists, pharmacy prior authorization stays on the current plan and PBM pathways, including whatever electronic prescribing standard a given payer already uses.</p>
+<p>The same CMS page notes that the FY 2027 inpatient payment rule made the hospital electronic prior-authorization measure an optional bonus for the CY 2027 reporting period and mandatory beginning with CY 2028. Outpatient psychiatrists in MIPS have their own attestation measure for the CY 2027 performance period, described in the 2024 fact sheet: a yes/no report that the clinician requested at least one prior authorization electronically through a Prior Authorization API using certified EHR technology, excluding drugs, or claimed an exclusion.</p>
+
+<h2>What to watch in January</h2>
+<p>The rule sets a payer obligation. It does not guarantee that every plan's API will be usable on January 2, or that every denial will arrive faster in a small behavioral-health clinic. The practical test is local: one successful electronic request, a readable denial reason, and a clear statement from the plan about which services the API covers. Drug authorizations will still need the old checklist.</p>

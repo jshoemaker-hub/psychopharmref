@@ -17,6 +17,10 @@
 a.nw-kicker:hover { text-decoration: underline; }
 .nw-meta, .nw-card-meta { font-size: 12px; color: var(--text-muted); }
 .nw-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg3); border-radius: 8px; }
+/* Archival photographs: a light warm grade so the feed stays consistent.
+   SVG illustrations are not graded. See docs/ART_STANDARD.md. */
+img[src*="/news/photos/"],
+img[data-src*="/news/photos/"] { filter: sepia(0.14) saturate(0.92) contrast(1.04); }
 .nw-section-h {
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
   font-family: var(--nw-serif); font-size: 21px; font-weight: 700; color: var(--text);
@@ -166,6 +170,7 @@ a.nw-kicker:hover { text-decoration: underline; }
 .nw-byline-meta { font-size: 12.5px; color: var(--text-muted); }
 .nw-art-figure { margin: 0 0 22px; }
 .nw-art-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--bg3); }
+.nw-art-figure img[src*="/news/photos/"] { filter: sepia(0.14) saturate(0.92) contrast(1.04); }
 .nw-art-figure figcaption { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
 .nw-art-figure figcaption a { color: inherit; }
 
