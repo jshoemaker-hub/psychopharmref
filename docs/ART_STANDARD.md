@@ -40,6 +40,7 @@ Search in this order. Do not stop at the first usable file if a closer subject e
 6. **U.S. National Archives** (NARA). Federal photographs are generally public domain; confirm the item page.
 7. **Biodiversity Heritage Library** and other plate archives, only when the item page states a licence this standard accepts. CC BY-NC-SA does not qualify.
 8. **Australian War Memorial**, public-domain items only, via the existing `awm:<id>` source in the fetch script.
+9. **Paris Musées**, only when the item page itself shows the CC0 dedication. The fetch script reads that page through `parismusees:<node id>` and refuses the file if the CC0 mark is missing.
 
 Do not hotlink. Download, crop, and commit the files.
 
@@ -91,9 +92,9 @@ Public-domain portraits of historical figures are fine. A living person’s phot
 2. Search the archives and subjects in the checklist. Keep notes for the pull request.
 3. Add one tab-separated row to `scripts/news-photos.tsv`:
 
-   `slug`, `commons:File:<exact name>` or `awm:<id>`, focus, alt text
+   `slug`, `commons:File:<exact name>`, `awm:<id>`, or `parismusees:<node id>`, focus, alt text, and optionally a crop box
 
-   Focus runs from 0 (keep the top of a tall image) to 1 (keep the bottom). Use it to keep faces, a building’s roofline, or the working surface of a laboratory bench.
+   Focus runs from 0 (keep the top of a tall image) to 1 (keep the bottom). Use it to keep faces, a building’s roofline, or the working surface of a laboratory bench. A crop box is `left,top,right,bottom` in source pixels. Use it only to leave out a mount, a page margin, or a printed caption before the 16:9 crop. The script still checks the licence and still refuses a crop smaller than 1200×675.
 4. Run `python3 scripts/fetch-news-photo.py --manifest` only for the new rows, or fetch one slug at a time. Do not re-fetch older rows just to rebuild the archive.
 5. Check the saved JPEG at hero and thumbnail size, the credit line on the built article, and the alt text.
 

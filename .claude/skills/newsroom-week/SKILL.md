@@ -35,7 +35,7 @@ Follow `docs/ART_STANDARD.md`. Every image must pass that checklist before the p
 - Keep the licence, credit, patient-dignity, and no-fake-historical-image rules in the art standard.
 - Search Wikimedia Commons first (it hosts many Library of Congress, NLM, Wellcome, Smithsonian, and NARA files).
   If an NLM item page says the image may be under copyright, do not use it.
-- Add a row to `scripts/news-photos.tsv` (slug, `commons:File:<name>` or `awm:<id>`, crop focus, alt text) and fetch
+- Add a row to `scripts/news-photos.tsv` (slug, `commons:File:<name>`, `awm:<id>`, or `parismusees:<node id>`, crop focus, alt text, and optionally a source crop box) and fetch
   that row. The script checks the licence, refuses anything that is not public domain / CC0 / CC BY / CC BY-SA,
   refuses a crop under 1200×675, and writes the credit into the front matter. Never add a photo by hand.
 - Look at every new or replaced image at hero size and thumbnail size before opening the pull request.

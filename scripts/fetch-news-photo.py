@@ -5,13 +5,15 @@ Add a free-licence photo to a Newsroom piece, with its credit.
     python3 scripts/fetch-news-photo.py --manifest            # every row of scripts/news-photos.tsv
     python3 scripts/fetch-news-photo.py <slug> "commons:File:Name.jpg" [--focus 0.3] [--alt "…"]
     python3 scripts/fetch-news-photo.py <slug> awm:H19367 --alt "…"
+    python3 scripts/fetch-news-photo.py <slug> parismusees:94515 --box 240,232,2258,1676 --alt "…"
     python3 scripts/fetch-news-photo.py --small               # make any missing -800.jpg copies
 
 For each image it:
-  1. reads the licence and author from the source (Wikimedia Commons API, or the
-     Australian War Memorial item page) and refuses anything that is not public
-     domain, CC0, CC BY or CC BY-SA;
-  2. downloads it, crops to 16:9 around --focus (0 = keep the top, 1 = the bottom),
+  1. reads the licence and author from the source (Wikimedia Commons API, the
+     Australian War Memorial item page, or a Paris Musées item page) and refuses
+     anything that is not public domain, CC0, CC BY or CC BY-SA;
+  2. downloads it, optionally crops to --box left,top,right,bottom in source pixels,
+     then crops to 16:9 around --focus (0 = keep the top, 1 = the bottom),
      refuses the image if that crop is smaller than 1200x675 (no upscaling),
      and saves hugo-site/static/news/photos/<slug>.jpg at 1200x675, plus <slug>-800.jpg
      at 800x450 for phones and thumbnails;
@@ -44,20 +46,29 @@ except ImportError:
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
-    try:
-        with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
-            return r.read()
-    except urllib.error.URLError as e:
-        if isinstance(e.reason, ssl.SSLCertVerificationError):
-            sys.exit('  ✗ Python cannot verify web certificates. Run:  pip3 install certifi  and try again.')
-        raise
+    last = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code != 429 or attempt == 3:
+                raise
+            import time
+            time.sleep(4 * (attempt + 1))
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, ssl.SSLCertVerificationError):
+                sys.exit('  ✗ Python cannot verify web certificates. Run:  pip3 install certifi  and try again.')
+            raise
+    raise last
 
 
 def strip_tags(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 
 
-def from_commons(title):
+def from_commons(title, original=False):
     api = ('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo'
            '&iiprop=url|extmetadata&iiurlwidth=2000&titles=' + urllib.parse.quote(title))
     pages = json.loads(get(api))['query']['pages']
@@ -69,8 +80,10 @@ def from_commons(title):
     licence = strip_tags(meta.get('LicenseShortName'))
     artist = strip_tags(meta.get('Artist')) or 'Unknown author'
     artist = re.sub(r'\s+', ' ', artist)[:90]
+    # A crop box is measured on the original file, so download that file rather than the 2000 px thumb.
+    image = info['url'] if original else (info.get('thumburl') or info['url'])
     return {
-        'image': info.get('thumburl') or info['url'],
+        'image': image,
         'licence': licence,
         'credit': f'{artist} / Wikimedia Commons',
         'page': info['descriptionurl'],
@@ -90,9 +103,50 @@ def from_awm(item):
             'credit': f'Australian War Memorial {item}', 'page': page}
 
 
-def save_photo(url, slug, focus):
+def from_parismusees(node):
+    page = f'https://www.parismuseescollections.paris.fr/fr/node/{node}'
+    text = get(page).decode('utf-8', 'replace')
+    # The item page itself must carry the CC0 dedication. A free tag elsewhere is not enough.
+    if 'creativecommons.org/publicdomain/zero/1.0/' not in text or 'class="licence cc0">CC0' not in text:
+        sys.exit(f'  ✗ Paris Musées {node}: item page does not state CC0')
+    m = re.search(r'/styles/[^/]+/public/(atoms/images/[^"\']+\.(?:jpg|jpeg|png))', text, re.I)
+    if not m:
+        sys.exit(f'  ✗ Paris Musées {node}: no image found on the item page')
+    artist = 'Unknown author'
+    am = re.search(r'Auteur\(s\).*?<a href="[^"]+">([^<]+)</a>', text, re.S)
+    if am:
+        artist = re.sub(r'\s+', ' ', html.unescape(am.group(1)))[:90]
+    canon = re.search(r'rel="canonical" href="([^"]+)"', text)
+    return {
+        'image': 'https://www.parismuseescollections.paris.fr/sites/default/files/' + m.group(1),
+        'licence': 'CC0',
+        'credit': f'{artist} / Paris Musées, Musée Carnavalet',
+        'page': canon.group(1) if canon else page,
+    }
+
+
+def parse_box(box):
+    if not box:
+        return None
+    parts = [int(p) for p in str(box).split(',')]
+    if len(parts) != 4:
+        sys.exit(f'  ✗ crop box must be left,top,right,bottom; got {box}')
+    left, top, right, bottom = parts
+    if right <= left or bottom <= top:
+        sys.exit(f'  ✗ crop box is empty: {box}')
+    return left, top, right, bottom
+
+
+def save_photo(url, slug, focus, box=None):
     from PIL import Image
     im = Image.open(io.BytesIO(get(url))).convert('RGB')
+    source_size = im.size
+    if box:
+        left, top, right, bottom = box
+        if left < 0 or top < 0 or right > im.width or bottom > im.height:
+            print(f'  ✗ {slug}: crop box {box} is outside the {im.width}x{im.height} source')
+            return None
+        im = im.crop(box)
     w, h = im.size
     tw, th = 16, 9
     if w / h > tw / th:                      # too wide: crop the sides, centred
@@ -106,6 +160,7 @@ def save_photo(url, slug, focus):
     if im.width < MIN_CROP_W or im.height < MIN_CROP_H:
         print(f'  ✗ {slug}: 16:9 crop is {im.width}x{im.height}; need at least {MIN_CROP_W}x{MIN_CROP_H} with no upscaling')
         return None
+    print(f'  · {slug}: source {source_size[0]}x{source_size[1]}, 16:9 crop {im.width}x{im.height}')
     if im.size != (MIN_CROP_W, MIN_CROP_H):
         im = im.resize((MIN_CROP_W, MIN_CROP_H), Image.LANCZOS)
     os.makedirs(PHOTOS, exist_ok=True)
@@ -137,17 +192,25 @@ def write_front_matter(slug, fields):
     open(path, 'w', encoding='utf-8').write('---\n' + '\n'.join(fm) + '\n---\n' + src[m.end():])
 
 
-def run(slug, source, focus, alt):
+def run(slug, source, focus, alt, box=None):
     if not os.path.exists(os.path.join(CONTENT, slug + '.html')):
         sys.exit(f'  ✗ {slug}: no such newsroom piece')
     kind, _, ref = source.partition(':')
-    info = from_commons(ref) if kind == 'commons' else from_awm(ref) if kind == 'awm' else None
+    box = parse_box(box)
+    if kind == 'commons':
+        info = from_commons(ref, original=bool(box))
+    elif kind == 'awm':
+        info = from_awm(ref)
+    elif kind == 'parismusees':
+        info = from_parismusees(ref)
+    else:
+        info = None
     if not info:
         sys.exit(f'  ✗ {slug}: unknown source "{source}"')
     if not OK_LICENCE.match(info['licence']):
         print(f'  ✗ {slug}: licence "{info["licence"]}" is not free to reuse; keeping the illustration')
         return False
-    if not save_photo(info['image'], slug, focus):
+    if not save_photo(info['image'], slug, focus, box):
         return False
     write_front_matter(slug, {
         'photo': f'/news/photos/{slug}.jpg',
@@ -165,6 +228,7 @@ def main():
     ap.add_argument('slug', nargs='?')
     ap.add_argument('source', nargs='?')
     ap.add_argument('--focus', type=float, default=0.5)
+    ap.add_argument('--box', default='', help='optional source crop left,top,right,bottom before the 16:9 crop')
     ap.add_argument('--alt', default='')
     ap.add_argument('--manifest', action='store_true')
     ap.add_argument('--small', action='store_true')
@@ -179,9 +243,14 @@ def main():
         for line in open(MANIFEST, encoding='utf-8'):
             if not line.strip() or line.startswith('#'):
                 continue
-            slug, source, focus, alt = line.rstrip('\n').split('\t')
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) not in (4, 5):
+                print(f'  ✗ manifest row needs 4 or 5 tab-separated fields: {line.strip()}')
+                continue
+            slug, source, focus, alt = parts[:4]
+            box = parts[4] if len(parts) == 5 else ''
             try:
-                done += bool(run(slug, source, float(focus), alt))
+                done += bool(run(slug, source, float(focus), alt, box))
             except SystemExit as e:
                 print(e)
             except Exception as e:
@@ -192,7 +261,7 @@ def main():
     elif a.slug and a.source:
         if not a.alt:
             ap.error('--alt is required')
-        run(a.slug, a.source, a.focus, a.alt)
+        run(a.slug, a.source, a.focus, a.alt, a.box)
     else:
         ap.print_help()
 
