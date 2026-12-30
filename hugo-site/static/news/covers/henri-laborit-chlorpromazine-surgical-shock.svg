@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="A surgical lamp above a simple operating table, with a small flask and a thermometer suggesting induced cooling.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d9c8"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#6b6050" opacity="0.14"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <g transform="translate(600 150)">
+    <circle cx="0" cy="0" r="54" fill="#c9a24a" stroke="#231e14" stroke-width="6"/>
+    <circle cx="0" cy="0" r="22" fill="#f4efe6"/>
+    <line x1="0" y1="54" x2="0" y2="120" stroke="#231e14" stroke-width="7"/>
+  </g>
+  <rect x="300" y="390" width="600" height="36" rx="8" fill="#5b4a7a" stroke="#231e14" stroke-width="6"/>
+  <rect x="360" y="426" width="28" height="90" fill="#231e14"/>
+  <rect x="812" y="426" width="28" height="90" fill="#231e14"/>
+  <g transform="translate(250 430)">
+    <path d="M-24 -70 h48 v40 l28 70 h-104 l28 -70 z" fill="#ece6db" stroke="#231e14" stroke-width="6"/>
+    <rect x="-18" y="-92" width="36" height="24" fill="#5b4a7a" stroke="#231e14" stroke-width="5"/>
+  </g>
+  <g transform="translate(960 400)">
+    <rect x="-12" y="-90" width="24" height="150" rx="12" fill="#ece6db" stroke="#231e14" stroke-width="6"/>
+    <circle cx="0" cy="78" r="28" fill="#8a3b2e" stroke="#231e14" stroke-width="6"/>
+    <rect x="-6" y="-40" width="12" height="100" fill="#8a3b2e"/>
+  </g>
+</svg>
