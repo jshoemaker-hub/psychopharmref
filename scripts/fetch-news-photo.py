@@ -11,7 +11,8 @@ For each image it:
   1. reads the licence and author from the source (Wikimedia Commons API, or the
      Australian War Memorial item page) and refuses anything that is not public
      domain, CC0, CC BY or CC BY-SA;
-  2. downloads it, crops to 16:9 around --focus (0 = keep the top, 1 = the bottom)
+  2. downloads it, crops to 16:9 around --focus (0 = keep the top, 1 = the bottom),
+     refuses the image if that crop is smaller than 1200x675 (no upscaling),
      and saves hugo-site/static/news/photos/<slug>.jpg at 1200x675, plus <slug>-800.jpg
      at 800x450 for phones and thumbnails;
   3. writes photo / photoAlt / photoCredit / photoCreditUrl / photoLicense into the
@@ -27,6 +28,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'hugo-site', 'content', 'news')
 PHOTOS = os.path.join(ROOT, 'hugo-site', 'static', 'news', 'photos')
 MANIFEST = os.path.join(ROOT, 'scripts', 'news-photos.tsv')
+# Hero files are 1200x675. A smaller 16:9 crop would have to be upscaled.
+MIN_CROP_W = 1200
+MIN_CROP_H = 675
 UA = 'PsychoPharmRef-newsroom/1.0 (https://psychopharmref.com; jshoemakerhwc@gmail.com)'
 OK_LICENCE = re.compile(r'^(public domain|pd\b|cc0|cc[ -]by(-sa)?[ -]\d)', re.I)
 
@@ -99,9 +103,11 @@ def save_photo(url, slug, focus):
         nh = round(w * th / tw)
         y = round((h - nh) * min(max(focus, 0), 1))
         im = im.crop((0, y, w, y + nh))
-    if im.width < 800:
-        print(f'  ! {slug}: source is only {im.width}px wide after cropping; it will look soft')
-    im = im.resize((1200, 675), Image.LANCZOS)
+    if im.width < MIN_CROP_W or im.height < MIN_CROP_H:
+        print(f'  ✗ {slug}: 16:9 crop is {im.width}x{im.height}; need at least {MIN_CROP_W}x{MIN_CROP_H} with no upscaling')
+        return None
+    if im.size != (MIN_CROP_W, MIN_CROP_H):
+        im = im.resize((MIN_CROP_W, MIN_CROP_H), Image.LANCZOS)
     os.makedirs(PHOTOS, exist_ok=True)
     out = os.path.join(PHOTOS, slug + '.jpg')
     im.save(out, 'JPEG', quality=82, optimize=True, progressive=True)
@@ -141,7 +147,8 @@ def run(slug, source, focus, alt):
     if not OK_LICENCE.match(info['licence']):
         print(f'  ✗ {slug}: licence "{info["licence"]}" is not free to reuse; keeping the illustration')
         return False
-    save_photo(info['image'], slug, focus)
+    if not save_photo(info['image'], slug, focus):
+        return False
     write_front_matter(slug, {
         'photo': f'/news/photos/{slug}.jpg',
         'photoAlt': alt,

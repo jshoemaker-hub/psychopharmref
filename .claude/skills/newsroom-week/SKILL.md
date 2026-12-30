@@ -22,20 +22,23 @@ If a week is missed the front page backfills from the archive, so it never goes 
 Before writing, list `hugo-site/content/news/` so you don't repeat a topic, and check what is already scheduled.
 News desks (FDA, policy) must be researched with web search on the day of writing — never from memory.
 
-## Images: old photographs first
-Follow `docs/ART_STANDARD.md`. Prefer an old photograph whenever a suitable, freely licensed one exists
-(archival pictures of early psychiatry, pharmacology labs, apothecaries, scientists, hospitals, lab equipment,
-botanicals). Every piece still gets an SVG cover; it is the fallback when no suitable old photo exists.
-- **Use a photo** for history and profile pieces, and for FDA or policy pieces when a public-domain or openly
-  licensed historical image honestly fits. A current government building photo is acceptable when nothing older does.
-- **Keep the illustration** for mechanism explainers and for anything where no free image actually shows the subject.
-- Source priority, licence checks, credit format, alt text, crop, and what to avoid are in the art standard.
-  Search Wikimedia Commons first (it hosts many Library of Congress, NLM, Wellcome, Smithsonian, and NARA files).
-- Add a row to `scripts/news-photos.tsv` (slug, `commons:File:<name>` or `awm:<id>`, crop focus, alt text) and run
-  `python3 scripts/fetch-news-photo.py --manifest`. It checks the licence itself, refuses anything that is not
-  public domain / CC0 / CC BY / CC BY-SA, and writes the credit into the front matter. Never add a photo by hand
-  without its credit and licence. Do not hotlink. Do not use AI-generated “historical” photographs, identifiable
-  patients, or stigmatizing asylum pictures.
+## Images: every cover must pass the art checklist
+Follow `docs/ART_STANDARD.md`. Every image must pass that checklist before the pull request opens.
+- **Expect an old photograph**, or failing that a period engraving, plate, or scientific illustration, for every article.
+  A modern photograph does not meet the minimum.
+- **SVG is a last resort.** Use it only after a documented search of several archives and several related subjects
+  (people, places, apparatus, plants, institutions, earlier history of the topic). Record what was searched in the pull request.
+  A fallback SVG must be a composed, detailed, topic-specific illustration. Folders, calendars, clipboards, and pill bottles fail.
+- **Resolution:** after the 16:9 crop, the source must be at least 1200×675. No upscaling. The fetch script refuses a smaller crop.
+- The subject must read at thumbnail size. No muddy or blown-out scans. No leftover captions, borders, stamps, watermarks, or scan edges.
+- The caption must state a specific, honest connection in one sentence. No generic filler. No repeated image. Vary subjects across the week.
+- Keep the licence, credit, patient-dignity, and no-fake-historical-image rules in the art standard.
+- Search Wikimedia Commons first (it hosts many Library of Congress, NLM, Wellcome, Smithsonian, and NARA files).
+  If an NLM item page says the image may be under copyright, do not use it.
+- Add a row to `scripts/news-photos.tsv` (slug, `commons:File:<name>` or `awm:<id>`, crop focus, alt text) and fetch
+  that row. The script checks the licence, refuses anything that is not public domain / CC0 / CC BY / CC BY-SA,
+  refuses a crop under 1200×675, and writes the credit into the front matter. Never add a photo by hand.
+- Look at every new or replaced image at hero size and thumbnail size before opening the pull request.
 
 ## After writing
 1. Validate each body with Python's html.parser (balanced tags).
