@@ -1,22 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="A sealed application folder beside a calendar page marked July, with a small capsule and a clock suggesting a pending review.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Psilocybe mexicana mushrooms beside a laboratory flask and a psilocybin molecule, drawn as an illustration.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d9c8"/></linearGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#6b6050" opacity="0.14"/></pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
   <rect width="1200" height="675" fill="url(#dots)"/>
-  <g transform="translate(340 340)">
-    <rect x="-170" y="-150" width="340" height="300" rx="12" fill="#ece6db" stroke="#231e14" stroke-width="7"/>
-    <rect x="-170" y="-150" width="340" height="54" fill="#2f6f8f"/>
-    <rect x="-120" y="-50" width="240" height="16" rx="4" fill="#cfc8ba"/>
-    <rect x="-120" y="-10" width="200" height="16" rx="4" fill="#cfc8ba"/>
-    <rect x="-120" y="30" width="220" height="16" rx="4" fill="#cfc8ba"/>
-    <circle cx="90" cy="90" r="36" fill="#c9a24a" stroke="#231e14" stroke-width="5"/>
+  <ellipse cx="430" cy="560" rx="250" ry="28" fill="#cfc8ba" opacity="0.7"/>
+  <g stroke="#231e14" stroke-width="5" stroke-linejoin="round">
+    <path d="M300 520 C292 430 318 360 360 330 C402 360 428 430 420 520 Z" fill="#ece6db"/>
+    <path d="M292 348 C300 250 360 210 430 248 C500 210 548 268 530 348 C500 390 330 392 292 348 Z" fill="#8b6914"/>
+    <path d="M330 300 C360 270 410 268 450 300" fill="none" stroke="#c9a24a" stroke-width="6"/>
+    <path d="M318 352 h124 M328 366 h104 M340 378 h80" fill="none" stroke="#6b6050" stroke-width="3"/>
+    <path d="M478 430 h68 M486 440 h52" fill="none" stroke="#6b6050" stroke-width="3"/>
+    <path d="M470 530 C466 470 484 430 512 412 C540 430 556 470 552 530 Z" fill="#ece6db"/>
+    <path d="M458 424 C466 372 512 350 548 376 C584 350 616 384 604 424 C584 448 478 450 458 424 Z" fill="#5b4a7a"/>
+    <path d="M230 536 C228 490 242 460 262 448 C282 460 294 490 292 536 Z" fill="#ece6db"/>
+    <path d="M222 458 C228 424 262 410 286 428 C310 410 334 432 326 458 C312 474 236 476 222 458 Z" fill="#8a3b2e"/>
   </g>
-  <g transform="translate(820 330)">
-    <rect x="-150" y="-160" width="300" height="320" rx="14" fill="#f4efe6" stroke="#231e14" stroke-width="7"/>
-    <rect x="-150" y="-160" width="300" height="70" fill="#8a3b2e"/>
-    <text x="0" y="-112" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#f4efe6">JUL</text>
-    <text x="0" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="92" fill="#231e14">4</text>
+  <g transform="translate(820 360)" stroke="#231e14" stroke-width="6" stroke-linejoin="round">
+    <path d="M-28 -150 h56 v70 l46 150 h-148 l46 -150 z" fill="#ece6db"/>
+    <path d="M-70 40 h140" stroke="#2f6f8f" stroke-width="10"/>
+    <rect x="-16" y="-176" width="32" height="30" fill="#2f6f8f"/>
+  </g>
+  <g transform="translate(980 210)" fill="none" stroke="#231e14" stroke-width="5">
+    <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#9fb88f"/>
+    <line x1="40" y1="0" x2="78" y2="0"/>
+    <circle cx="98" cy="0" r="16" fill="#4a7c35"/>
+    <line x1="0" y1="46" x2="0" y2="78"/>
+    <circle cx="0" cy="96" r="14" fill="#c9a24a"/>
   </g>
 </svg>
