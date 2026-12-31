@@ -54,7 +54,7 @@ const HANDOUTS = new Set([
   "worry-management"
 ]);
 
-const LEGAL = ["privacy", "legal-disclaimer", "editorial-policy", "about", "contact"];
+const LEGAL = ["privacy", "legal-disclaimer", "editorial-policy", "about", "contact", "support"];
 
 export function canonicalPath(pathname) {
   if (!pathname || pathname === "/") return null;
@@ -133,6 +133,11 @@ export const config = {
     "/contact/",
     "/contact.html",
     "/contact.html/",
-    "/contact/index.html"
+    "/contact/index.html",
+    "/support",
+    "/support/",
+    "/support.html",
+    "/support.html/",
+    "/support/index.html"
   ]
 };

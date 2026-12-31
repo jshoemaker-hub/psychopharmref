@@ -35,4 +35,7 @@
   <url>
     <loc>{{ "editorial-policy" | absURL }}</loc>
   </url>
+  <url>
+    <loc>{{ "support" | absURL }}</loc>
+  </url>
 </urlset>
