@@ -1,6 +1,6 @@
 /* handouts-nav.js — shared persistent sidebar for Handouts.
    Single source of truth for the handout list. Screen-only; hidden on print.
-   Two-tier structure: SUBSECTION (Therapy / Dementia / SUD-AUD) → optional
+   Two-tier structure: SUBSECTION (Therapy / Dementia / SUD-AUD & Gambling) → optional
    category label → handout links. */
 (function () {
   // [subsection, [ [categoryLabel|"", [ [slug,label], ... ]], ... ] ]
@@ -48,13 +48,14 @@
         ["dementia-later-stages",   "Later Stages & Grief"]
       ]]
     ]],
-    ["SUD / AUD", [
+    ["SUD / AUD & Gambling", [
       ["", [
         ["alcohol-use-disorder",         "Alcohol Use Disorder"],
         ["opioid-use-disorder",          "Opioid Use Disorder"],
         ["cannabis-use-disorder",        "Cannabis Use"],
         ["nicotine-dependence",          "Nicotine Dependence"],
-        ["methamphetamine-use-disorder", "Methamphetamine Use Disorder"]
+        ["methamphetamine-use-disorder", "Methamphetamine Use Disorder"],
+        ["gambling-disorder",            "Gambling Disorder"]
       ]]
     ]],
     ["Medications", [
