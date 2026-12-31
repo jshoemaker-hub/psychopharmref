@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Gambling disorder patient handout — page-only stylesheet.
+   Loaded only by gambling-disorder.html. Does not affect other handouts.
+   US Letter portrait · 10.5pt body text · B&W print-safe.
+   Screen chrome (action bar, sidenav) comes from handouts.css.
+   ========================================================================== */
+
+:root {
+  --gd-bg-screen:   #f5f0e8;
+  --gd-paper:       #ffffff;
+  --gd-ink:         #1f1b14;
+  --gd-muted:       #5c5345;
+  --gd-border:      #c9c1b2;
+  --gd-border-dark: #8c8270;
+  --gd-green:       #3d6b2b;
+  --gd-green-tint:  #f3f7f0;
+  --gd-teal:        #276965;
+  --gd-teal-tint:   #eff6f5;
+  --gd-terra:       #a84a2a;
+  --gd-terra-tint:  #fcf3ef;
+  --gd-cream-tint:  #f9f6f0;
+  /* Liberation Sans first: on Linux, "Segoe UI" is often substituted with a
+     wider face and the approved one-page print layout overflows. */
+  --gd-font:        'Liberation Sans', Arial, Helvetica, sans-serif;
+}
+
+@page {
+  size: letter portrait;
+  margin: 0.36in 0.42in 0.34in 0.42in;
+}
+
+html, body {
+  background: var(--gd-bg-screen);
+  color: var(--gd-ink);
+  font-family: var(--gd-font);
+  font-size: 10.5pt;
+  line-height: 1.29;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 12px auto 32px;
+  padding: 0.36in 0.42in 0.34in 0.42in;
+  background: var(--gd-paper);
+  border: 1px solid var(--gd-border);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-header {
+  border-top: 3.5pt solid var(--gd-green);
+  border-bottom: 1pt solid var(--gd-border);
+  padding: 5.5pt 0 6.5pt;
+  margin-bottom: 8pt;
+}
+
+.eyebrow {
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gd-green);
+  margin: 0 0 1.5pt;
+}
+
+.sheet-header h1 {
+  margin: 0 0 3pt;
+  font-size: 17.5pt;
+  line-height: 1.14;
+  font-weight: 800;
+  color: var(--gd-ink);
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: var(--gd-ink);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 13pt;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 7.5pt;
+}
+
+.panel {
+  border: 1pt solid var(--gd-border);
+  border-radius: 5pt;
+  padding: 6.5pt 8.5pt 7pt;
+  background: var(--gd-paper);
+  break-inside: avoid;
+}
+
+.panel.tint-green {
+  background: var(--gd-green-tint);
+  border-color: #b7cca9;
+}
+
+.panel.tint-teal {
+  background: var(--gd-teal-tint);
+  border-color: #a9cecb;
+}
+
+.panel.tint-cream {
+  background: var(--gd-cream-tint);
+  border-color: var(--gd-border);
+}
+
+.panel h2 {
+  margin: 0 0 4pt;
+  font-size: 11pt;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--gd-green);
+  border-bottom: 0.75pt solid var(--gd-border);
+  padding-bottom: 2.5pt;
+}
+
+.panel.tint-teal h2 {
+  color: var(--gd-teal);
+}
+
+.panel p {
+  margin: 0 0 4pt;
+  font-size: 10.5pt;
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+.panel .note {
+  font-size: 9.5pt;
+  color: var(--gd-muted);
+  margin-bottom: 3.5pt;
+}
+
+.panel ul {
+  margin: 0;
+  padding-left: 12.5pt;
+  font-size: 10.5pt;
+}
+
+.panel li {
+  margin-bottom: 2.5pt;
+}
+
+.panel li:last-child {
+  margin-bottom: 0;
+}
+
+.help-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.help-list li {
+  margin-bottom: 3.8pt;
+}
+
+.help-list li:last-child {
+  margin-bottom: 0;
+}
+
+.med-warn {
+  margin-top: 4.5pt;
+  padding: 4.5pt 6.5pt;
+  border-left: 2.5pt solid var(--gd-terra);
+  background: var(--gd-terra-tint);
+  font-size: 10.5pt;
+  line-height: 1.27;
+}
+
+.safety-box {
+  margin-top: 7.5pt;
+  padding: 6pt 9pt;
+  border: 1.5pt solid var(--gd-terra);
+  border-left-width: 4.5pt;
+  border-radius: 5pt;
+  background: var(--gd-terra-tint);
+  font-size: 10.5pt;
+  line-height: 1.28;
+  break-inside: avoid;
+}
+
+.safety-box strong.safety-title {
+  color: var(--gd-terra);
+}
+
+.plan-box {
+  margin-top: 7pt;
+  padding: 5.5pt 9pt;
+  border: 1pt dashed var(--gd-border-dark);
+  border-radius: 5pt;
+  background: var(--gd-paper);
+  font-size: 10.5pt;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12pt;
+  align-items: baseline;
+  break-inside: avoid;
+}
+
+.plan-field {
+  display: flex;
+  align-items: baseline;
+  gap: 5pt;
+  flex: 1 1 2.2in;
+}
+
+.plan-field.wide {
+  flex: 2 1 4.2in;
+}
+
+.plan-line {
+  flex: 1;
+  border-bottom: 0.9pt solid var(--gd-border-dark);
+  height: 11pt;
+}
+
+.sheet-footer {
+  margin-top: 7pt;
+  padding-top: 5pt;
+  border-top: 0.75pt solid var(--gd-border);
+  font-size: 8.2pt;
+  line-height: 1.3;
+  color: var(--gd-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5pt;
+}
+
+.sheet-footer .brand {
+  font-weight: 700;
+  color: var(--gd-ink);
+}
+
+/* Keep the back link clear of the handouts menu button on small screens. */
+@media screen and (max-width: 1099px) {
+  .tt-actionbar {
+    padding-left: 58px;
+  }
+}
+
+/* Phone and narrow screens: stack columns, keep body at 10.5pt. */
+@media screen and (max-width: 900px) {
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 12px 10px 28px;
+    padding: 16px 14px 18px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    row-gap: 10pt;
+  }
+
+  .sheet-header h1 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .plan-box {
+    flex-wrap: wrap;
+  }
+
+  .plan-field,
+  .plan-field.wide {
+    flex: 1 1 100%;
+  }
+
+  .nowrap {
+    white-space: normal;
+  }
+}
+
+@media print {
+  html, body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  body.has-sidenav {
+    padding-left: 0 !important;
+  }
+
+  .tt-sidenav,
+  .tt-navtoggle,
+  .tt-nav-backdrop,
+  .tt-actionbar {
+    display: none !important;
+  }
+
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .sheet-header,
+  .panel,
+  .med-warn,
+  .safety-box,
+  .plan-box {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
