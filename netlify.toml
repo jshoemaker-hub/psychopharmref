@@ -70,7 +70,7 @@
 
 # Canonical-host cleanup.
 # Extensionless, no trailing slash: /handouts/<name>, /privacy,
-# /legal-disclaimer, /editorial-policy, /about, /contact.
+# /legal-disclaimer, /editorial-policy, /about, /contact, /support.
 # Do not 301 those paths from their own .html file or from a trailing-slash
 # twin in this file. Pretty URLs serves /x from x.html internally, and a
 # forced rule on x.html is reapplied to that rewrite. A forced /x/ -> /x rule
@@ -1757,3 +1757,23 @@
 [[edge_functions]]
   function = "canonical-static"
   path = "/contact/index.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/support"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/support/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/support.html"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/support.html/"
+
+[[edge_functions]]
+  function = "canonical-static"
+  path = "/support/index.html"
